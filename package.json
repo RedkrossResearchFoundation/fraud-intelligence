@@ -1,0 +1,26 @@
+{
+  "name": "fraud-intelligence",
+  "version": "0.4.0",
+  "private": true,
+  "description": "Backend and tools for the RedKross India Financial Crime Attack Matrix: scam checker, search API, scam reports, admin panel and a private case desk with an optional free local AI.",
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "build:data": "node scripts/build-data.mjs",
+    "build": "node scripts/build-data.mjs",
+    "dev": "node scripts/dev-server.mjs",
+    "setup": "node scripts/setup.mjs",
+    "test": "node --test --test-reporter=spec \"tests/*.test.mjs\""
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@vercel/functions": "^4.0.8",
+    "ai": "^7.1.20",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4"
+  }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Report a scam | RedKross Research Foundation</title>
+<meta name="description" content="Tell RedKross Research Foundation about a scam you met, so the attack matrix and the scam checker can be kept up to date.">
+<link rel="icon" href="crest.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="brand">
+  <div class="in">
+    <a class="logo" href="https://redkross.org.in/">
+      <span class="crest"><img src="crest.png" alt="" width="32" height="32"></span>
+      <span class="word"><b>RedKross <i>Foundation</i></b><small>Research • Education</small></span>
+    </a>
+    <nav aria-label="Fraud intelligence">
+      <a href="/">Attack matrix</a>
+      <a href="/check">Scam checker</a>
+      <a href="/solve">How to solve</a>
+      <a href="/studies">Case studies</a>
+      <a href="/report" aria-current="page">Report a scam</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <p class="eyebrow">Fraud intelligence • Report a scam</p>
+  <h1>Report a <span>scam</span></h1>
+  <p class="lede">Tell us what happened. Reports help our researchers keep the attack matrix and the scam checker up to date for everyone.</p>
+  <p class="note warn"><b>This is not a police complaint.</b> If you have lost money or are being threatened, call 1930 or report on <a href="https://cybercrime.gov.in/" rel="noopener">cybercrime.gov.in</a> first. The first hours matter most.</p>
+
+  <form class="panel" id="form" novalidate>
+    <div class="field">
+      <label for="description">What happened?</label>
+      <textarea id="description" maxlength="4000" placeholder="How you were contacted, what they said, what they asked you to do…" required></textarea>
+      <p class="hint">At least 30 characters. Do not include your OTP, PIN, passwords, card, Aadhaar or PAN numbers. Long numbers are removed automatically before the report is saved.</p>
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="channel">How did they reach you?</label>
+        <select id="channel"></select>
+      </div>
+      <div class="field">
+        <label for="loss_band">Was money lost?</label>
+        <select id="loss_band"></select>
+      </div>
+      <div class="field">
+        <label for="state">Your state or union territory (optional)</label>
+        <select id="state"></select>
+      </div>
+      <div class="field">
+        <label for="contact_email">Email, if we may contact you (optional)</label>
+        <input id="contact_email" type="email" maxlength="160" autocomplete="email" placeholder="you@example.com">
+      </div>
+    </div>
+    <div class="field">
+      <label for="phones">Phone numbers the fraudster used (optional)</label>
+      <input id="phones" type="text" maxlength="140" placeholder="Separate several with commas">
+    </div>
+    <div class="grid2">
+      <div class="field">
+        <label for="payment_ids">UPI IDs or accounts they asked you to pay (optional)</label>
+        <input id="payment_ids" type="text" maxlength="300" placeholder="Separate several with commas">
+      </div>
+      <div class="field">
+        <label for="links">Links or app names they sent (optional)</label>
+        <input id="links" type="text" maxlength="600" placeholder="Separate several with commas">
+      </div>
+    </div>
+    <div class="trap" aria-hidden="true">
+      <label for="website">Leave this field empty</label>
+      <input id="website" type="text" tabindex="-1" autocomplete="off">
+    </div>
+    <div class="field">
+      <label class="check" for="consent"><input id="consent" type="checkbox"> <span>I agree that RedKross Research Foundation may store this report and use it for research on fraud. It is kept private, seen only by RedKross reviewers, and never published with details that identify me. I can ask for it to be deleted.</span></label>
+    </div>
+    <div class="row">
+      <button class="btn primary" id="go" type="submit">Send report</button>
+      <a class="btn" href="/check">Check a message instead</a>
+    </div>
+  </form>
+
+  <p class="note bad" id="error" role="alert" hidden></p>
+  <section id="done" aria-live="polite" hidden></section>
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <img src="crest.png" alt="RedKross Research Foundation crest" width="48" height="48">
+    <div class="grow">
+      <p class="wm">RedKross <span>Research Foundation</span></p>
+      <p>A defender's tool built on the India Financial Crime Attack Matrix. It gives guidance from published patterns, not a verdict, and it is not a police complaint.</p>
+      <p>Lost money or under threat right now? Call <b>1930</b> or report on <a href="https://cybercrime.gov.in/" rel="noopener">cybercrime.gov.in</a>.</p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="report.js"></script>
+</body>
+</html>

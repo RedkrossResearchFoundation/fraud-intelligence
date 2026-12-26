@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case studies | RedKross Research Foundation</title>
+<meta name="description" content="Real fraud, cybercrime and money-laundering cases: what happened, how each came out, how it was investigated and what the result was.">
+<link rel="icon" href="crest.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="brand">
+  <div class="in">
+    <a class="logo" href="https://redkross.org.in/">
+      <span class="crest"><img src="crest.png" alt="" width="32" height="32"></span>
+      <span class="word"><b>RedKross <i>Foundation</i></b><small>Research • Education</small></span>
+    </a>
+    <nav aria-label="Fraud intelligence">
+      <a href="/">Attack matrix</a>
+      <a href="/check">Scam checker</a>
+      <a href="/solve">How to solve</a>
+      <a href="/studies" aria-current="page">Case studies</a>
+      <a href="/report">Report a scam</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <p class="eyebrow">Fraud intelligence • Case studies</p>
+  <h1>How real cases were <span>investigated</span></h1>
+  <p class="lede"><span id="total">182 published cases</span> from India and the world. Each one says what happened, how it came out, how it was investigated, what the result was, and which steps of the attack matrix it shows.</p>
+
+  <form class="panel tight" id="form" role="search">
+    <div class="grid3">
+      <div><label for="q">Search</label><input type="text" id="q" placeholder="Bank, city, method…" autocomplete="off"></div>
+      <div><label for="region">Region</label><select id="region"><option value="">India and worldwide</option><option value="IN">India</option><option value="WW">Worldwide</option></select></div>
+      <div><label for="status">Result</label><select id="status"><option value="">Any result</option></select></div>
+    </div>
+    <h3 class="block">What broke the case open</h3>
+    <div class="chips" id="breaks" role="group" aria-label="What broke the case open"></div>
+    <div class="row"><span class="count" id="count" aria-live="polite"></span><span class="grow"></span><button class="btn small" id="reset" type="button">Clear</button></div>
+  </form>
+
+  <section class="studies" id="list" aria-label="Case studies"></section>
+
+  <p class="note">People who have not been convicted are not named here, and their cases are written as allegations. Court results can change on appeal. Open a source before you quote a case.</p>
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <img src="crest.png" alt="RedKross Research Foundation crest" width="48" height="48">
+    <div class="grow">
+      <p class="wm">RedKross <span>Research Foundation</span></p>
+      <p>A defender's tool built on the India Financial Crime Attack Matrix. It gives guidance from published patterns, not a verdict, and it is not a police complaint.</p>
+      <p>Lost money or under threat right now? Call <b>1930</b> or report on <a href="https://cybercrime.gov.in/" rel="noopener">cybercrime.gov.in</a>.</p>
+    </div>
+  </div>
+</footer>
+<script src="ttps.js"></script>
+<script src="subs.js"></script>
+<script src="attacks.js"></script>
+<script src="context.js"></script>
+<script src="frameworks.js"></script>
+<script src="casestudies.js"></script>
+<script src="studies.js"></script>
+</body>
+</html>

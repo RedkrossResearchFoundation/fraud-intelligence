@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to solve a case | RedKross Research Foundation</title>
+<meta name="description" content="Solving plans for fraud analysts: 200 kinds of financial crime case, each with a first move, the data to pull, the tests to run, what proves it, and where to report in time.">
+<link rel="icon" href="crest.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="brand">
+  <div class="in">
+    <a class="logo" href="https://redkross.org.in/">
+      <span class="crest"><img src="crest.png" alt="" width="32" height="32"></span>
+      <span class="word"><b>RedKross <i>Foundation</i></b><small>Research • Education</small></span>
+    </a>
+    <nav aria-label="Fraud intelligence">
+      <a href="/">Attack matrix</a>
+      <a href="/check">Scam checker</a>
+      <a href="/solve" aria-current="page">How to solve</a>
+      <a href="/studies">Case studies</a>
+      <a href="/report">Report a scam</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <p class="eyebrow">Fraud intelligence • For fraud analysts</p>
+  <h1>How to solve <span>this case</span></h1>
+  <p class="lede" id="lede"><span id="total">200 kinds of case</span>, each with its own plan: the first move, the data to pull, the tests to run, the honest explanation to rule out, what proves it, and where to report in time.</p>
+
+  <section id="focus" aria-label="Plans for this step" hidden>
+    <div class="focus-head">
+      <p class="meta" id="fMeta"></p>
+      <h2 id="fName"></h2>
+      <p id="fDesc"></p>
+      <p class="note" id="fStage" hidden></p>
+      <div class="row"><a class="btn small" id="fBack" href="/">Open it in the matrix</a><button class="btn small" id="fClear" type="button">Show all plans</button></div>
+    </div>
+    <div class="studies" id="focusList"></div>
+  </section>
+
+  <form class="panel tight" id="form" role="search">
+    <h2 id="findTitle">Find your case</h2>
+    <div class="grid2">
+      <div><label for="q">Search</label><input type="text" id="q" placeholder="UPI, cheque, payroll, GST…" autocomplete="off"></div>
+      <div><label for="group">Area</label><select id="group"><option value="">All areas</option></select></div>
+    </div>
+    <h3 class="block">What do you have in front of you?</h3>
+    <div class="chips" id="starts" role="group" aria-label="What do you have in front of you?"></div>
+    <div class="row"><span class="count" id="count" aria-live="polite"></span><span class="grow"></span><button class="btn small" id="reset" type="button">Clear</button></div>
+  </form>
+
+  <details class="study block" id="method"><summary><span class="name">The method behind every plan</span><span class="gist">Eight steps that stay the same, whatever the case.</span></summary><div class="study-body" id="methodBody"></div></details>
+  <details class="study block" id="limits"><summary><span class="name">Where to report, and by when</span><span class="gist">Time limits in India, with the source of each rule.</span></summary><div class="study-body" id="limitsBody"></div></details>
+
+  <section id="list" aria-label="Solving plans"></section>
+
+  <p class="note">These plans are for people who investigate or help victims. They are general guidance, not legal advice. Rules were read on <span id="checked"></span> and can change, so check the source before you rely on a time limit. Ticks are kept in this browser only; do not type case details here.</p>
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <img src="crest.png" alt="RedKross Research Foundation crest" width="48" height="48">
+    <div class="grow">
+      <p class="wm">RedKross <span>Research Foundation</span></p>
+      <p>A defender's tool built on the India Financial Crime Attack Matrix. It gives guidance from published patterns, not a verdict, and it is not a police complaint.</p>
+      <p>Lost money or under threat right now? Call <b>1930</b> or report on <a href="https://cybercrime.gov.in/" rel="noopener">cybercrime.gov.in</a>.</p>
+    </div>
+  </div>
+</footer>
+<script src="ttps.js"></script>
+<script src="subs.js"></script>
+<script src="attacks.js"></script>
+<script src="context.js"></script>
+<script src="frameworks.js"></script>
+<script src="casestudies.js"></script>
+<script src="solving.js"></script>
+<script src="solve.js"></script>
+</body>
+</html>

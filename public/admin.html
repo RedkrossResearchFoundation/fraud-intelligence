@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Fraud intelligence | RedKross</title>
+<meta name="description" content="Reviewer area.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="crest.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="brand">
+  <div class="in">
+    <a class="logo" href="https://redkross.org.in/">
+      <span class="crest"><img src="crest.png" alt="" width="32" height="32"></span>
+      <span class="word"><b>RedKross <i>Foundation</i></b><small>Research • Education</small></span>
+    </a>
+    <nav aria-label="Fraud intelligence">
+      <a href="/">Attack matrix</a>
+      <a href="/check">Scam checker</a>
+      <a href="/report">Report a scam</a>
+      <a href="/cases">Case desk</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page wide">
+  <p class="eyebrow">Fraud intelligence • Reviewers</p>
+  <h1>Admin <span>panel</span></h1>
+
+  <form class="panel" id="login" novalidate>
+    <label for="token">Admin token</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false">
+    <p class="hint">The token is the ADMIN_TOKEN set in the hosting settings. It is kept only for this browser tab and sent only to this site.</p>
+    <div class="row"><button class="btn primary" type="submit">Open</button></div>
+  </form>
+  <p class="note bad" id="error" role="alert" hidden></p>
+
+  <div id="app" hidden>
+    <div class="row">
+      <span id="health"></span>
+      <span class="grow"></span>
+      <button class="btn small" id="logout" type="button">Lock</button>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="btn small" role="tab" id="tab-reports" aria-selected="true" type="button">Reports</button>
+      <button class="btn small" role="tab" id="tab-rules" aria-selected="false" type="button">Checker rules</button>
+    </div>
+
+    <section id="view-reports">
+      <div class="panel tight"><div class="stats" id="stats"></div></div>
+      <div class="row">
+        <label for="filter" class="small">Show</label>
+        <select id="filter" class="btn small"></select>
+        <span class="grow"></span>
+        <span class="count" id="total"></span>
+      </div>
+      <div class="block" id="reports"></div>
+      <div class="row"><button class="btn small" id="more" type="button" hidden>Load more</button></div>
+    </section>
+
+    <section id="view-rules" hidden>
+      <form class="panel" id="rule-form" novalidate>
+        <h2>Add a phrase to the checker</h2>
+        <p class="small">When this phrase appears in a message, the checker shows your warning and adds the weight to the risk score. Use it for new wording seen in reports. Changes reach the public checker within a minute.</p>
+        <div class="grid2">
+          <div class="field"><label for="r-phrase">Phrase (plain words, 4 to 80 characters)</label><input id="r-phrase" type="text" maxlength="80"></div>
+          <div class="field"><label for="r-weight">Weight (1 weak to 10 strong)</label><input id="r-weight" type="number" min="1" max="10" value="6"></div>
+        </div>
+        <div class="field"><label for="r-label">Warning shown to the person</label><input id="r-label" type="text" maxlength="200"></div>
+        <div class="grid2">
+          <div class="field"><label for="r-pattern">Attack pattern (optional)</label><select id="r-pattern"></select></div>
+          <div class="field"><label for="r-techniques">Technique IDs (optional, e.g. T0401, T0301)</label><input id="r-techniques" type="text" maxlength="80"></div>
+        </div>
+        <div class="row"><button class="btn primary" type="submit">Add rule</button></div>
+      </form>
+      <div class="block" id="rules"></div>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <img src="crest.png" alt="RedKross Research Foundation crest" width="48" height="48">
+    <div class="grow">
+      <p class="wm">RedKross <span>Research Foundation</span></p>
+      <p>A defender's tool built on the India Financial Crime Attack Matrix. It gives guidance from published patterns, not a verdict, and it is not a police complaint.</p>
+      <p>Lost money or under threat right now? Call <b>1930</b> or report on <a href="https://cybercrime.gov.in/" rel="noopener">cybercrime.gov.in</a>.</p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

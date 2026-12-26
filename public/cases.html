@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case desk | Fraud intelligence | RedKross</title>
+<meta name="description" content="Private working area for cybercrime complaints.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="crest.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="brand">
+  <div class="in">
+    <a class="logo" href="https://redkross.org.in/">
+      <span class="crest"><img src="crest.png" alt="" width="32" height="32"></span>
+      <span class="word"><b>RedKross <i>Foundation</i></b><small>Research • Education</small></span>
+    </a>
+    <nav aria-label="Fraud intelligence">
+      <a href="/">Attack matrix</a>
+      <a href="/check">Scam checker</a>
+      <a href="/report">Report a scam</a>
+      <a href="/admin">Admin</a>
+      <a href="/cases" aria-current="page">Case desk</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page wide">
+  <p class="eyebrow">Fraud intelligence • Case desk</p>
+  <h1>Case <span>desk</span></h1>
+  <p class="lede noprint">Write down what the complainant told you. The desk checks it against the matrix, lists the numbers and accounts named in it, and gives you the steps to take, the evidence to collect and a draft complaint.</p>
+
+  <form class="panel" id="login" novalidate>
+    <label for="token">Admin token</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false">
+    <p class="hint">The token is the ADMIN_TOKEN in <b>.env.local</b> (start.bat writes one for you and opens this page already signed in). It is kept only for this browser tab and sent only to this site.</p>
+    <div class="row"><button class="btn primary" type="submit">Open</button></div>
+  </form>
+  <p class="note bad" id="error" role="alert" hidden></p>
+
+  <div id="app" hidden>
+    <div class="row noprint">
+      <span id="health"></span>
+      <span class="grow"></span>
+      <button class="btn small" id="go-new" type="button">New case</button>
+      <button class="btn small" id="go-list" type="button">All cases</button>
+      <button class="btn small" id="logout" type="button">Lock</button>
+    </div>
+
+    <section id="view-list">
+      <div class="panel tight"><div class="stats" id="stats"></div></div>
+      <form class="row" id="search" novalidate>
+        <label class="small" for="q">Find</label>
+        <input id="q" type="text" maxlength="80" class="grow" placeholder="A word, a reference, a phone number, a payment ID…">
+        <select id="filter" aria-label="Status"></select>
+        <button class="btn small" type="submit">Search</button>
+        <span class="count" id="total"></span>
+      </form>
+      <div class="block" id="list"></div>
+      <div class="row"><button class="btn small" id="more" type="button" hidden>Load more</button></div>
+    </section>
+
+    <section id="view-new" hidden>
+      <form class="panel" id="new-form" novalidate>
+        <h2>New case</h2>
+        <label for="n-narrative">What happened, as the complainant told it</label>
+        <textarea id="n-narrative" maxlength="12000" class="tall" placeholder="Who contacted them and how, what they were told, what they did, what money or access was lost, with dates, times, numbers, payment IDs, links and transaction references exactly as given."></textarea>
+        <p class="hint">English, Hinglish or Hindi. Card numbers, Aadhaar, PAN and the values of OTPs and passwords are removed before saving. Bank account numbers and transaction references are kept, because a complaint needs them. Do not paste private images.</p>
+        <div class="grid2">
+          <div class="field"><label for="n-title">Short title (optional)</label><input id="n-title" type="text" maxlength="120"></div>
+          <div class="field"><label for="n-when">When it happened</label><input id="n-when" type="text" maxlength="80" placeholder="12 March 2026, about 4 pm"></div>
+        </div>
+        <div class="grid2">
+          <div class="field"><label for="n-channel">How the contact came</label><select id="n-channel"></select></div>
+          <div class="field"><label for="n-amount">Amount lost in rupees (optional)</label><input id="n-amount" type="text" inputmode="decimal" maxlength="20"></div>
+        </div>
+        <h3 class="block">Complainant (optional, kept only in this database)</h3>
+        <div class="grid2">
+          <div class="field"><label for="n-name">Name</label><input id="n-name" type="text" maxlength="80" autocomplete="off"></div>
+          <div class="field"><label for="n-contact">How to reach them</label><input id="n-contact" type="text" maxlength="80" autocomplete="off"></div>
+        </div>
+        <div class="field"><label for="n-place">City and state</label><input id="n-place" type="text" maxlength="80" autocomplete="off"></div>
+        <div class="row">
+          <button class="btn primary" id="n-save" type="submit">Open the case</button>
+          <span class="grow"></span>
+          <span class="count" id="n-count">0 / 12000</span>
+        </div>
+      </form>
+    </section>
+
+    <section id="view-case" hidden></section>
+  </div>
+</main>
+
+<footer class="foot noprint">
+  <div class="in">
+    <img src="crest.png" alt="RedKross Research Foundation crest" width="48" height="48">
+    <div class="grow">
+      <p class="wm">RedKross <span>Research Foundation</span></p>
+      <p>The desk organises a complaint and points to the official channels. It does not look up numbers, accounts or people, it does not decide who is responsible, and it is not legal advice or a police complaint.</p>
+      <p>Money lost or someone under threat right now? Call <b>1930</b>, or <b>112</b> in an emergency, and report on <a href="https://cybercrime.gov.in/" rel="noopener">cybercrime.gov.in</a>.</p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="cases.js"></script>
+</body>
+</html>

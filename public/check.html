@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scam checker | RedKross Research Foundation</title>
+<meta name="description" content="Paste a message or describe what happened, and see which known scam patterns it matches and what to do next.">
+<link rel="icon" href="crest.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="brand">
+  <div class="in">
+    <a class="logo" href="https://redkross.org.in/">
+      <span class="crest"><img src="crest.png" alt="" width="32" height="32"></span>
+      <span class="word"><b>RedKross <i>Foundation</i></b><small>Research • Education</small></span>
+    </a>
+    <nav aria-label="Fraud intelligence">
+      <a href="/">Attack matrix</a>
+      <a href="/check" aria-current="page">Scam checker</a>
+      <a href="/solve">How to solve</a>
+      <a href="/studies">Case studies</a>
+      <a href="/report">Report a scam</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <p class="eyebrow">Fraud intelligence • Scam checker</p>
+  <h1>Is this a <span>scam?</span></h1>
+  <p class="lede">Paste a message you received, or describe what happened in your own words. It is compared with the warning signs and attack patterns in the India Financial Crime Attack Matrix.</p>
+
+  <form class="panel" id="form" novalidate>
+    <label for="text">The message, or what happened</label>
+    <textarea id="text" name="text" maxlength="4000" placeholder="Example: I got a call saying my parcel was caught with drugs and I must stay on a video call…" required></textarea>
+    <p class="hint">English, Hinglish or Hindi. Your text is checked and not stored. Leave out OTPs, PINs, passwords and card numbers.</p>
+    <label class="check field" id="ai-row" for="ask-ai" hidden><input type="checkbox" id="ask-ai"> <span id="ai-label">Also ask the AI model on this computer</span></label>
+    <div class="row">
+      <button class="btn primary" id="go" type="submit">Check this</button>
+      <button class="btn" id="reset" type="button">Clear</button>
+      <span class="grow"></span>
+      <span class="count" id="count" aria-live="off">0 / 4000</span>
+    </div>
+    <h3 class="block">Try an example</h3>
+    <div class="chips" id="examples"></div>
+  </form>
+
+  <p class="note bad" id="error" role="alert" hidden></p>
+  <section id="result" aria-live="polite" hidden></section>
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <img src="crest.png" alt="RedKross Research Foundation crest" width="48" height="48">
+    <div class="grow">
+      <p class="wm">RedKross <span>Research Foundation</span></p>
+      <p>A defender's tool built on the India Financial Crime Attack Matrix. It gives guidance from published patterns, not a verdict, and it is not a police complaint.</p>
+      <p>Lost money or under threat right now? Call <b>1930</b> or report on <a href="https://cybercrime.gov.in/" rel="noopener">cybercrime.gov.in</a>.</p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="check.js"></script>
+</body>
+</html>
