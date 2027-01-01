@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Forensics desk | RedKross Research Foundation</title>
+<link rel="icon" href="crest.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Mukta:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="explain.css">
+<link rel="stylesheet" href="intel.css">
+<link rel="stylesheet" href="phone.css">
+<link rel="stylesheet" href="forensics.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="brand">
+  <div class="in">
+    <a class="logo" href="https://redkross.org.in/">
+      <span class="crest"><img src="crest.png" alt="" width="32" height="32"></span>
+      <span class="word"><b>RedKross <i>Foundation</i></b><small>Research and education</small></span>
+    </a>
+    <nav aria-label="Fraud intelligence">
+      <a class="hl" href="/help">Get help</a>
+      <a href="/">Matrix</a>
+      <a href="/check">Checker</a>
+      <a href="/admin">Admin</a>
+      <a href="/cases">Cases</a>
+      <a href="/intel">Intelligence</a>
+      <a href="/forensics" aria-current="page">Forensics</a>
+      <a href="/agent">Agent</a>
+    </nav>
+    <button class="btn small line" type="button" data-theme-toggle>Light mode</button>
+  </div>
+</header>
+
+<main class="page wide">
+  <h1>Forensics desk</h1>
+  <p class="lede noprint">Check a whole phone over a USB cable, or one app file. The rules answer first; the AI then reads what they found.</p>
+
+  <form class="panel" id="login" novalidate>
+    <label for="token">Admin token or your own key</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false">
+    <p class="hint">The same token as the case desk. It is kept only for this browser tab and sent only to this site.</p>
+    <div class="row"><button class="btn primary" type="submit">Open</button></div>
+  </form>
+  <p class="note bad" id="error" role="alert" hidden></p>
+  <p class="note" id="done" role="status" hidden></p>
+
+  <div id="app" hidden>
+    <div class="tabs noprint" role="tablist" aria-label="Sections">
+      <button class="btn small" type="button" role="tab" data-go="">Scan a phone</button>
+      <button class="btn small" type="button" role="tab" data-go="file">Check an app file</button>
+      <button class="btn small" type="button" role="tab" data-go="scans">Saved scans</button>
+      <button class="btn small" type="button" role="tab" data-go="models">AI model</button>
+      <span class="grow"></span>
+      <button class="btn small line" type="button" id="logout">Lock</button>
+    </div>
+    <section id="view"></section>
+  </div>
+</main>
+
+<footer class="foot noprint">
+  <div class="in">
+    <img src="crest.png" alt="RedKross Research Foundation crest" width="48" height="48">
+    <div class="grow">
+      <p class="wm">RedKross <span>Research Foundation</span></p>
+      <p>The scan only reads. It does not open messages, photos, contacts or call lists, and it changes nothing on the phone. Apps are read, not started, so the result says what an app can do, not what it did. A clean result is not proof.</p>
+      <p>The list of spy apps comes from Echap's <a href="https://github.com/AssoEchap/stalkerware-indicators" rel="noopener">stalkerware-indicators</a>, licence CC BY 4.0.</p>
+      <p>Money lost right now? Call <b>1930</b> and report on <a href="https://cybercrime.gov.in/" rel="noopener">cybercrime.gov.in</a>.</p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="forensics.js"></script>
+</body>
+</html>

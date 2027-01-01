@@ -1,0 +1,14 @@
+{
+ "text": "On 14 December 2026 at 10:15 am I got a call from +91 98765 43210. The man said he is a CBI officer Inspector Rakesh Sharma. He said a parcel in my name with drugs was seized and that I am under digital arrest. He told me not to tell anyone and to stay on the WhatsApp video call. At 7:42 pm I sent Rs 40,000 to cbi.verify@ybl, UTR 634812345678. On 15 December 2026 I transferred Rs 1.2 lakh to account 123456789012 IFSC SBIN0001234 for verification. He sent the link http://cbi-verify.top/login and mail from cbi.help@gmail.com. My number is 91234 56789.",
+ "question": "Which account got the money?",
+ "files": [
+  {
+   "name": "statement.csv",
+   "text": "Demo Bank,,,,\nDate,Narration,Debit,Credit,Balance\n01/12/26,SALARY ACME,,60000,250000\n14/12/26 19:42,UPI/DR/634812345678/CBI/YESB/cbi.verify@ybl,40000,,210000\n15/12/26 11:05,NEFT/SBIN/123456789012/RAHUL TRADERS,120000,,90000\n16/12/26 12:00,UPI/DR/635012345999/CBI/YESB/cbi.verify@ybl,25000,,60000\n"
+  },
+  {
+   "name": "chat.txt",
+   "text": "14/12/26, 10:31 am - Officer CBI: Good morning. This is CBI officer Rakesh Sharma\n14/12/26, 10:32 am - Officer CBI: You are under digital arrest. Do not tell anyone. Stay on the call\n14/12/26, 7:30 pm - Officer CBI: Transfer 40000 to cbi.verify@ybl immediately for verification\n14/12/26, 7:33 pm - Me: ok sir\n14/12/26, 7:45 pm - Officer CBI: Now pay clearance tax once more. Open http://cbi-verify.top/login\n14/12/26, 7:46 pm - Officer CBI: This message was deleted\n"
+  }
+ ]
+}

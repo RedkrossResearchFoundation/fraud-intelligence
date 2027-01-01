@@ -1,0 +1,737 @@
+[
+{
+"no": 1,
+"title": "OSINT",
+"about": "Open Source Intelligence"
+},
+{
+"no": 2,
+"title": "SOCMINT",
+"about": "Social Media Intelligence"
+},
+{
+"no": 3,
+"title": "WEBINT",
+"about": "Web Intelligence"
+},
+{
+"no": 4,
+"title": "GEOINT",
+"about": "Geospatial Intelligence"
+},
+{
+"no": 5,
+"title": "IMINT",
+"about": "Imagery Intelligence"
+},
+{
+"no": 6,
+"title": "VIDINT",
+"about": "Video Intelligence"
+},
+{
+"no": 7,
+"title": "AUDINT / Audio Intelligence",
+"about": "audio, speech, acoustic analysis"
+},
+{
+"no": 8,
+"title": "SIGINT",
+"about": "Signals Intelligence"
+},
+{
+"no": 9,
+"title": "COMINT",
+"about": "Communications Intelligence"
+},
+{
+"no": 10,
+"title": "ELINT",
+"about": "Electronic Intelligence"
+},
+{
+"no": 11,
+"title": "CYBINT",
+"about": "Cyber Intelligence"
+},
+{
+"no": 12,
+"title": "CTI",
+"about": "Cyber Threat Intelligence"
+},
+{
+"no": 13,
+"title": "TECHINT",
+"about": "Technical Intelligence"
+},
+{
+"no": 14,
+"title": "NETINT",
+"about": "Network Intelligence"
+},
+{
+"no": 15,
+"title": "INFRAINT",
+"about": "Internet/Infrastructure Intelligence"
+},
+{
+"no": 16,
+"title": "DNS Intelligence",
+"about": "DNS, passive DNS, hosting relationships"
+},
+{
+"no": 17,
+"title": "DOMAININT",
+"about": "domain-registration/infrastructure intelligence"
+},
+{
+"no": 18,
+"title": "IP Intelligence",
+"about": "IP, ASN, routing, exposure, reputation"
+},
+{
+"no": 19,
+"title": "MALINT",
+"about": "Malware Intelligence"
+},
+{
+"no": 20,
+"title": "VULNINT",
+"about": "Vulnerability Intelligence"
+},
+{
+"no": 21,
+"title": "EXPLOIT Intelligence",
+"about": "exploitation trends and exposure intelligence"
+},
+{
+"no": 22,
+"title": "THREAT ACTOR Intelligence",
+"about": "actor/campaign/TTP analysis"
+},
+{
+"no": 23,
+"title": "IOC Intelligence",
+"about": "indicators, sightings, relationships"
+},
+{
+"no": 24,
+"title": "TTP Intelligence",
+"about": "tactics, techniques, procedures"
+},
+{
+"no": 25,
+"title": "DARKINT / Dark-Web Intelligence",
+"about": "lawful dark-web monitoring/research"
+},
+{
+"no": 26,
+"title": "BREACH Intelligence",
+"about": "breach/exposure metadata"
+},
+{
+"no": 27,
+"title": "CREDINT",
+"about": "credential-exposure intelligence, generally defensive and controlled"
+},
+{
+"no": 28,
+"title": "HUMINT",
+"about": "Human Intelligence"
+},
+{
+"no": 29,
+"title": "FININT",
+"about": "Financial Intelligence"
+},
+{
+"no": 30,
+"title": "TRADEINT",
+"about": "trade/import-export intelligence"
+},
+{
+"no": 31,
+"title": "CORPINT / Business Intelligence",
+"about": "company, directors, ownership, filings"
+},
+{
+"no": 32,
+"title": "ORGINT",
+"about": "organisational intelligence"
+},
+{
+"no": 33,
+"title": "SUPPLY-CHAIN Intelligence",
+"about": "vendors, dependencies, third-party risk"
+},
+{
+"no": 34,
+"title": "SCAMINT / Fraud Intelligence",
+"about": "scam/fraud patterns, entities, transactions"
+},
+{
+"no": 35,
+"title": "PAYMENT Intelligence",
+"about": "payment trails and transaction evidence"
+},
+{
+"no": 36,
+"title": "CRYPTOINT / Blockchain Intelligence",
+"about": "blockchain/crypto transaction intelligence"
+},
+{
+"no": 37,
+"title": "SANCTIONS Intelligence",
+"about": "sanctions/watch-list/public compliance data"
+},
+{
+"no": 38,
+"title": "PROCUREMENT Intelligence",
+"about": "tenders, contracts, procurement records"
+},
+{
+"no": 39,
+"title": "LEGALINT",
+"about": "court, regulatory, legal-record intelligence"
+},
+{
+"no": 40,
+"title": "REGINT",
+"about": "regulatory intelligence"
+},
+{
+"no": 41,
+"title": "POLINT",
+"about": "Political Intelligence"
+},
+{
+"no": 42,
+"title": "GOVINT",
+"about": "Government/public-record intelligence"
+},
+{
+"no": 43,
+"title": "MILINT",
+"about": "Military Intelligence"
+},
+{
+"no": 44,
+"title": "STRATINT",
+"about": "Strategic Intelligence"
+},
+{
+"no": 45,
+"title": "TACTINT",
+"about": "Tactical Intelligence"
+},
+{
+"no": 46,
+"title": "OPINT",
+"about": "Operational Intelligence"
+},
+{
+"no": 47,
+"title": "CRIMINT",
+"about": "Criminal Intelligence"
+},
+{
+"no": 48,
+"title": "COUNTERINT",
+"about": "Counterintelligence"
+},
+{
+"no": 49,
+"title": "TERRORISM Intelligence / CTINT",
+"about": "counter-terrorism intelligence analysis"
+},
+{
+"no": 50,
+"title": "MARINT",
+"about": "Maritime Intelligence"
+},
+{
+"no": 51,
+"title": "AIRINT / AVIINT",
+"about": "Aviation Intelligence"
+},
+{
+"no": 52,
+"title": "SPACEINT",
+"about": "Space Intelligence"
+},
+{
+"no": 53,
+"title": "SATINT",
+"about": "Satellite-derived intelligence"
+},
+{
+"no": 54,
+"title": "RF Intelligence",
+"about": "radio-frequency intelligence"
+},
+{
+"no": 55,
+"title": "AIS Intelligence",
+"about": "maritime AIS intelligence"
+},
+{
+"no": 56,
+"title": "ADS-B Intelligence",
+"about": "aircraft tracking intelligence"
+},
+{
+"no": 57,
+"title": "METINT",
+"about": "Measurement and Signature Intelligence"
+},
+{
+"no": 58,
+"title": "MASINT",
+"about": "Measurement and Signature Intelligence, broader formal category"
+},
+{
+"no": 59,
+"title": "RADINT",
+"about": "radar intelligence"
+},
+{
+"no": 60,
+"title": "ACOUSTINT",
+"about": "acoustic intelligence"
+},
+{
+"no": 61,
+"title": "SEISINT",
+"about": "seismic intelligence"
+},
+{
+"no": 62,
+"title": "NUCINT",
+"about": "nuclear-signature intelligence"
+},
+{
+"no": 63,
+"title": "ENVINT",
+"about": "environmental intelligence"
+},
+{
+"no": 64,
+"title": "WEATHER Intelligence",
+"about": "weather/contextual intelligence"
+},
+{
+"no": 65,
+"title": "MAPINT",
+"about": "mapping/cartographic intelligence"
+},
+{
+"no": 66,
+"title": "LOCINT",
+"about": "location intelligence"
+},
+{
+"no": 67,
+"title": "MOBINT",
+"about": "mobility/movement-pattern intelligence"
+},
+{
+"no": 68,
+"title": "TRANSPORT Intelligence",
+"about": "transport/logistics intelligence"
+},
+{
+"no": 69,
+"title": "LOGINT",
+"about": "logistics intelligence"
+},
+{
+"no": 70,
+"title": "MEDIAINT",
+"about": "media intelligence"
+},
+{
+"no": 71,
+"title": "NEWSINT",
+"about": "news intelligence"
+},
+{
+"no": 72,
+"title": "DISINFO Intelligence",
+"about": "misinformation/disinformation analysis"
+},
+{
+"no": 73,
+"title": "NARRATIVE Intelligence",
+"about": "narrative propagation analysis"
+},
+{
+"no": 74,
+"title": "MEME/Influence Intelligence",
+"about": "influence-operation pattern analysis"
+},
+{
+"no": 75,
+"title": "LANGINT",
+"about": "language/linguistic intelligence"
+},
+{
+"no": 76,
+"title": "LINGINT",
+"about": "linguistic intelligence"
+},
+{
+"no": 77,
+"title": "DOCINT",
+"about": "document intelligence"
+},
+{
+"no": 78,
+"title": "PDF/Document Forensics Intelligence",
+"about": "document provenance/metadata"
+},
+{
+"no": 79,
+"title": "EMAIL Intelligence",
+"about": "headers, infrastructure, communication evidence"
+},
+{
+"no": 80,
+"title": "PHONEINT",
+"about": "telephone/public telecom-related intelligence"
+},
+{
+"no": 81,
+"title": "USERNAME Intelligence",
+"about": "username/handle correlation"
+},
+{
+"no": 82,
+"title": "IDENTITY Intelligence",
+"about": "entity and identity resolution"
+},
+{
+"no": 83,
+"title": "PERSON Intelligence",
+"about": "lawful public-record person research"
+},
+{
+"no": 84,
+"title": "RELATIONSHIP Intelligence",
+"about": "association/network analysis"
+},
+{
+"no": 85,
+"title": "GRAPH Intelligence",
+"about": "relationship/knowledge graph reasoning"
+},
+{
+"no": 86,
+"title": "TIMELINE Intelligence",
+"about": "temporal reconstruction"
+},
+{
+"no": 87,
+"title": "EVENT Intelligence",
+"about": "event correlation and sequencing"
+},
+{
+"no": 88,
+"title": "BEHAVIOURAL Intelligence",
+"about": "behavioural pattern analysis"
+},
+{
+"no": 89,
+"title": "PATTERN Intelligence",
+"about": "recurring pattern detection"
+},
+{
+"no": 90,
+"title": "ANOMALY Intelligence",
+"about": "anomaly detection"
+},
+{
+"no": 91,
+"title": "FORENSIC Intelligence",
+"about": "digital-forensics-derived intelligence"
+},
+{
+"no": 92,
+"title": "DFIR Intelligence",
+"about": "incident-response/forensics intelligence"
+},
+{
+"no": 93,
+"title": "HOST Intelligence",
+"about": "endpoint/system intelligence"
+},
+{
+"no": 94,
+"title": "CLOUDINT",
+"about": "cloud intelligence"
+},
+{
+"no": 95,
+"title": "CONTAINER Intelligence",
+"about": "containers/images/registries intelligence"
+},
+{
+"no": 96,
+"title": "CODEINT",
+"about": "source-code intelligence"
+},
+{
+"no": 97,
+"title": "REPOINT",
+"about": "repository intelligence, GitHub/GitLab etc."
+},
+{
+"no": 98,
+"title": "DEVINT",
+"about": "developer/ecosystem intelligence"
+},
+{
+"no": 99,
+"title": "PACKAGE Intelligence",
+"about": "package ecosystems and dependency intelligence"
+},
+{
+"no": 100,
+"title": "SBOM Intelligence",
+"about": "software bill-of-materials intelligence"
+},
+{
+"no": 101,
+"title": "AIINT",
+"about": "AI ecosystem/model intelligence"
+},
+{
+"no": 102,
+"title": "LLMINT",
+"about": "LLM/model behaviour/security intelligence"
+},
+{
+"no": 103,
+"title": "MODELINT",
+"about": "model provenance/capability/risk intelligence"
+},
+{
+"no": 104,
+"title": "DATAINT",
+"about": "dataset intelligence"
+},
+{
+"no": 105,
+"title": "RESEARCH Intelligence",
+"about": "papers, patents, prior art, technical literature"
+},
+{
+"no": 106,
+"title": "PATINT",
+"about": "Patent Intelligence"
+},
+{
+"no": 107,
+"title": "ACADEMIC Intelligence",
+"about": "academic/research ecosystem intelligence"
+},
+{
+"no": 108,
+"title": "HEALTHINT",
+"about": "public-health intelligence, subject to strict privacy/legal boundaries"
+},
+{
+"no": 109,
+"title": "BIOINT",
+"about": "biological intelligence in appropriate lawful contexts"
+},
+{
+"no": 110,
+"title": "ECONINT",
+"about": "Economic Intelligence"
+},
+{
+"no": 111,
+"title": "MARKETINT",
+"about": "Market Intelligence"
+},
+{
+"no": 112,
+"title": "COMPETITIVE Intelligence",
+"about": "company/industry competitive analysis"
+},
+{
+"no": 113,
+"title": "RISK Intelligence",
+"about": "risk aggregation and prioritisation"
+},
+{
+"no": 114,
+"title": "REPUTATION Intelligence",
+"about": "reputation/public-source monitoring"
+},
+{
+"no": 115,
+"title": "BRAND Intelligence",
+"about": "brand abuse/impersonation intelligence"
+},
+{
+"no": 116,
+"title": "FRAUDINT",
+"about": "fraud intelligence"
+},
+{
+"no": 117,
+"title": "SCAM Network Intelligence",
+"about": "linked scam infrastructure/entities"
+},
+{
+"no": 118,
+"title": "ASSET Intelligence",
+"about": "asset ownership/exposure intelligence"
+},
+{
+"no": 119,
+"title": "FACILITY Intelligence",
+"about": "facilities/site intelligence"
+},
+{
+"no": 120,
+"title": "ENERGYINT",
+"about": "energy/infrastructure intelligence"
+},
+{
+"no": 121,
+"title": "ICS/OT Intelligence",
+"about": "industrial-control/operational-technology intelligence"
+},
+{
+"no": 122,
+"title": "SCADA Intelligence",
+"about": "SCADA-specific intelligence"
+},
+{
+"no": 123,
+"title": "IoT Intelligence",
+"about": "Internet-of-Things intelligence"
+},
+{
+"no": 124,
+"title": "AUTOMOTIVE Intelligence",
+"about": "vehicle/ecosystem intelligence"
+},
+{
+"no": 125,
+"title": "MARITIME CYBER Intelligence",
+"about": "maritime + cyber intersection"
+},
+{
+"no": 126,
+"title": "AVIATION CYBER Intelligence",
+"about": "aviation + cyber intersection"
+},
+{
+"no": 127,
+"title": "SOURCE Intelligence",
+"about": "source reliability/provenance intelligence"
+},
+{
+"no": 128,
+"title": "PROVENANCE Intelligence",
+"about": "origin, lineage, chain-of-custody reasoning"
+},
+{
+"no": 129,
+"title": "EVIDENCE Intelligence",
+"about": "evidence quality/integrity/corroboration"
+},
+{
+"no": 130,
+"title": "HYPOTHESIS Intelligence",
+"about": "competing-hypothesis generation/testing"
+},
+{
+"no": 131,
+"title": "CONTRADICTION Intelligence",
+"about": "contradiction detection"
+},
+{
+"no": 132,
+"title": "CORROBORATION Intelligence",
+"about": "independent-source corroboration"
+},
+{
+"no": 133,
+"title": "DECEPTION Intelligence",
+"about": "deception/manipulation indicator analysis"
+},
+{
+"no": 134,
+"title": "ATTRIBUTION Intelligence",
+"about": "carefully bounded attribution analysis"
+},
+{
+"no": 135,
+"title": "KNOWLEDGE Intelligence",
+"about": "structured knowledge graph reasoning"
+},
+{
+"no": 136,
+"title": "KAG / Knowledge-Augmented Intelligence",
+"about": "graph + retrieval-assisted reasoning"
+},
+{
+"no": 137,
+"title": "RAG-based Intelligence",
+"about": "retrieval-grounded reasoning over collected data"
+},
+{
+"no": 138,
+"title": "MULTIMODAL Intelligence",
+"about": "text + image + audio + video + geo jointly"
+},
+{
+"no": 139,
+"title": "FUSION Intelligence",
+"about": "cross-domain intelligence fusion"
+},
+{
+"no": 140,
+"title": "DECISION Intelligence",
+"about": "evidence-grounded decision support"
+},
+{
+"no": 141,
+"title": "BGPINT",
+"about": "BGP and Routing Intelligence"
+},
+{
+"no": 142,
+"title": "SEARCHINT",
+"about": "Search Intelligence"
+},
+{
+"no": 143,
+"title": "DORKINT",
+"about": "Search Operator Intelligence"
+},
+{
+"no": 144,
+"title": "ADINT",
+"about": "Advertising Intelligence"
+},
+{
+"no": 145,
+"title": "MARKETPLACEINT",
+"about": "Marketplace Intelligence"
+},
+{
+"no": 146,
+"title": "JOBINT",
+"about": "Job Advert Intelligence"
+},
+{
+"no": 147,
+"title": "COMPLAINTINT",
+"about": "Complaint Intelligence"
+}
+]

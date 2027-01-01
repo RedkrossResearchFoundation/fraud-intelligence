@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Agent desk | RedKross Research Foundation</title>
+<link rel="icon" href="crest.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Mukta:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="explain.css">
+<link rel="stylesheet" href="intel.css">
+<link rel="stylesheet" href="agent.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="brand">
+  <div class="in">
+    <a class="logo" href="https://redkross.org.in/">
+      <span class="crest"><img src="crest.png" alt="" width="32" height="32"></span>
+      <span class="word"><b>RedKross <i>Foundation</i></b><small>Research and education</small></span>
+    </a>
+    <nav aria-label="Fraud intelligence">
+      <a class="hl" href="/help">Get help</a>
+      <a href="/">Matrix</a>
+      <a href="/check">Checker</a>
+      <a href="/admin">Admin</a>
+      <a href="/cases">Cases</a>
+      <a href="/intel">Intelligence</a>
+      <a href="/forensics">Forensics</a>
+      <a href="/agent" aria-current="page">Agent</a>
+    </nav>
+    <button class="btn small line" type="button" data-theme-toggle>Light mode</button>
+  </div>
+</header>
+
+<main class="page wide">
+  <h1>Agent desk</h1>
+  <p class="lede noprint">The agent works on a case step by step and shows every step. It only reads. What it wants to change waits for your yes.</p>
+
+  <form class="panel" id="login" novalidate>
+    <label for="token">Admin token or your own key</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false">
+    <p class="hint">It is kept only for this browser tab and sent only to this site.</p>
+    <div class="row"><button class="btn primary" type="submit">Open</button></div>
+  </form>
+  <p class="note bad" id="error" role="alert" hidden></p>
+  <p class="note" id="done" role="status" hidden></p>
+
+  <div id="app" hidden>
+    <div class="tabs noprint" role="tablist" aria-label="Sections">
+      <button class="btn small" type="button" role="tab" data-go="">Today</button>
+      <button class="btn small" type="button" role="tab" data-go="work">Work on a case</button>
+      <button class="btn small" type="button" role="tab" data-go="yes" id="tab-yes">Waiting for a yes</button>
+      <button class="btn small" type="button" role="tab" data-go="runs">Past runs</button>
+      <button class="btn small" type="button" role="tab" data-go="learn">Lessons and score</button>
+      <button class="btn small" type="button" role="tab" data-go="people" id="tab-people" hidden>People</button>
+      <span class="grow"></span>
+      <span class="small" id="who"></span>
+      <button class="btn small line" type="button" id="logout">Lock</button>
+    </div>
+    <section id="view"></section>
+  </div>
+</main>
+
+<footer class="foot noprint">
+  <div class="in">
+    <img src="crest.png" alt="RedKross Research Foundation crest" width="48" height="48">
+    <div class="grow">
+      <p class="wm">RedKross <span>Research Foundation</span></p>
+      <p>The agent never sends a message or a complaint, never touches money and never calls anyone guilty. A person decides.</p>
+      <p>Money lost right now? Call <b>1930</b> and report on <a href="https://cybercrime.gov.in/" rel="noopener">cybercrime.gov.in</a>.</p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="agent.js"></script>
+</body>
+</html>

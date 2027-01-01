@@ -1,0 +1,15 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.vercel/
+.local-db/
+# Evidence from phones, and Google's adb if it is kept inside this folder
+phone-scans/
+platform-tools/
+*.log
+.DS_Store
+# The 140 engines: their own Python folder, their key and their kept reports
+engines/.venv/
+engines/.local/
+__pycache__/
