@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone check | RedKross Research Foundation</title>
+<meta name="description" content="Is something wrong with your phone? Check it step by step, or check an app file (.apk) someone sent you, without opening it. English, Hindi and Hinglish.">
+<link rel="icon" href="crest.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Mukta:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="explain.css">
+<link rel="stylesheet" href="help.css">
+<link rel="stylesheet" href="phone.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="brand">
+  <div class="in">
+    <a class="logo" href="https://redkross.org.in/">
+      <span class="crest"><img src="crest.png" alt="" width="32" height="32"></span>
+      <span class="word"><b>RedKross <i>Foundation</i></b><small>Research and education</small></span>
+    </a>
+    <nav aria-label="Fraud intelligence">
+      <a class="hl" href="/help">Get help</a>
+      <a href="/">Attack matrix</a>
+      <a href="/check">Scam checker</a>
+      <a href="/phone" aria-current="page">Phone check</a>
+      <a href="/solve">How to solve</a>
+      <a href="/studies">Case studies</a>
+      <a href="/report">Report a scam</a>
+    </nav>
+    <button class="btn small line" type="button" data-theme-toggle>Light mode</button>
+  </div>
+</header>
+
+<main class="page help">
+  <div class="topline noprint">
+    <div class="langs" id="langs" role="group" aria-label="Language / भाषा"></div>
+    <button class="btn small line" id="leave" type="button">Leave this page quickly</button>
+  </div>
+  <p class="sos noprint"><span id="sosText">Money gone, or someone is on your phone right now? Switch the internet off and call 1930.</span>
+    <span class="sosBtns"><a class="btn primary" id="sos1930" href="tel:1930">Call 1930</a></span></p>
+  <div id="view"><noscript><p class="lede">This check needs JavaScript. Money gone? Call <a href="tel:1930">1930</a> now.</p></noscript></div>
+</main>
+
+<footer class="foot noprint">
+  <div class="in">
+    <img src="crest.png" alt="RedKross Research Foundation crest" width="48" height="48">
+    <div class="grow">
+      <p class="wm">RedKross <span>Research Foundation</span></p>
+      <p id="credit">The list of spy apps comes from Echap's stalkerware-indicators, licence CC BY 4.0.</p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="phone.js"></script>
+</body>
+</html>

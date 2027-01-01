@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Intelligence desk | RedKross Research Foundation</title>
+<link rel="icon" href="crest.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Mukta:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="explain.css">
+<link rel="stylesheet" href="intel.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="brand">
+  <div class="in">
+    <a class="logo" href="https://redkross.org.in/">
+      <span class="crest"><img src="crest.png" alt="" width="32" height="32"></span>
+      <span class="word"><b>RedKross <i>Foundation</i></b><small>Research and education</small></span>
+    </a>
+    <nav aria-label="Fraud intelligence">
+      <a class="hl" href="/help">Get help</a>
+      <a href="/">Matrix</a>
+      <a href="/check">Checker</a>
+      <a href="/admin">Admin</a>
+      <a href="/cases">Cases</a>
+      <a href="/intel" aria-current="page">Intelligence</a>
+      <a href="/forensics">Forensics</a>
+      <a href="/agent">Agent</a>
+    </nav>
+    <button class="btn small line" type="button" data-theme-toggle>Light mode</button>
+  </div>
+</header>
+
+<main class="page wide">
+  <h1>Intelligence desk</h1>
+  <p class="lede noprint">Has this number, payment ID, account or link been named before, and what is it joined to?</p>
+
+  <form class="panel" id="login" novalidate>
+    <label for="token">Admin token or your own key</label>
+    <input id="token" type="password" autocomplete="off" spellcheck="false">
+    <p class="hint">The same token as the case desk. It is kept only for this browser tab and sent only to this site.</p>
+    <div class="row"><button class="btn primary" type="submit">Open</button></div>
+  </form>
+  <p class="note bad" id="error" role="alert" hidden></p>
+  <p class="note" id="done" role="status" hidden></p>
+
+  <div id="app" hidden>
+    <form class="ask noprint" id="look" novalidate>
+      <label for="text">Look up</label>
+      <textarea id="text" rows="2" maxlength="20000" spellcheck="false" placeholder="A phone number, UPI ID, account, link, email or wallet. Or paste a list, or the whole message."></textarea>
+      <button class="btn primary" type="submit" id="go">Look up</button>
+    </form>
+
+    <div class="tabs noprint" role="tablist" aria-label="Sections">
+      <button class="btn small" type="button" role="tab" data-go="">Overview</button>
+      <button class="btn small" type="button" role="tab" data-go="list">Identifiers</button>
+      <button class="btn small" type="button" role="tab" data-go="lists">Bring in or send out</button>
+      <button class="btn small" type="button" role="tab" data-go="log">History</button>
+      <span class="grow"></span>
+      <button class="btn small line" type="button" id="logout">Lock</button>
+    </div>
+
+    <section id="view" aria-live="polite"></section>
+  </div>
+</main>
+
+<footer class="foot noprint">
+  <div class="in">
+    <img src="crest.png" alt="RedKross Research Foundation crest" width="48" height="48">
+    <div class="grow">
+      <p class="wm">RedKross <span>Research Foundation</span></p>
+      <p>A match means an identifier was named before in a complaint or list held here. It is not proof against anyone. Numbers are reassigned, accounts are rented or stolen, and complainants make mistakes. This desk does not look up people, and it asks no outside service.</p>
+      <p>Money lost right now? Call <b>1930</b> and report on <a href="https://cybercrime.gov.in/" rel="noopener">cybercrime.gov.in</a>.</p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="intel.js"></script>
+</body>
+</html>

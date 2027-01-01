@@ -1,0 +1,51 @@
+/* The phone check, on top of help.css: one question after another, and one file. */
+.two-tiles{margin-top:26px;grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.tile.big{min-height:96px;padding:18px 20px;font-size:19px}
+.backline{margin-top:20px}
+.backline + h1{margin-top:14px}
+.walk{display:grid;margin:22px 0 0;padding:0;list-style:none;counter-reset:w}
+.walk > li{position:relative;padding:20px 0 22px 50px;border-top:1px solid var(--line);counter-increment:w}
+.walk > li::before{content:counter(w);position:absolute;left:0;top:19px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--raise);color:var(--ink);font-weight:700;font-size:16px}
+.walk > li.yes::before{background:color-mix(in srgb,var(--red) 45%,var(--surface))}
+.walk > li.no::before{background:color-mix(in srgb,var(--teal) 35%,var(--surface))}
+.walk h2{margin:0 0 6px;font-size:18px;line-height:1.4}
+.walk .where{max-width:68ch;font-size:16px}
+.walk .where b{color:var(--ink)}
+.walk .opts{margin-top:13px}
+.walk p + p{margin-top:10px}
+.act-line{margin-top:13px;padding:12px 15px;border-radius:10px;background:color-mix(in srgb,var(--red) 15%,var(--surface));font-weight:500;color:var(--ink)}
+.sumbox{padding-top:26px;border-top:2px solid var(--line2)}
+.sumbox > div + div{margin-top:22px}
+.sumbox h2{margin-bottom:12px;font-size:21px}
+/* help.css draws .say as a box of its own; inside a verdict it is only a line */
+.help .verdict .say{padding:0;border-radius:0;background:none;line-height:1.4}
+.sumbox .first small{display:block;margin-bottom:2px;font-size:14.5px;color:var(--muted)}
+.sumbox .pts{margin-top:10px}
+.drop{margin-top:22px;padding:30px 24px;border:2px dashed var(--line2);border-radius:14px;background:var(--surface)}
+.drop.over{border-color:var(--orange);background:color-mix(in srgb,var(--orange) 9%,var(--surface))}
+.drop .btn{display:inline-flex;margin:0;min-height:54px;padding:0 26px;font-size:17px;cursor:pointer}
+.drop .hint{max-width:66ch;margin-top:14px;font-size:15px}
+.pick{position:absolute;width:1px;height:1px;opacity:0}
+.drop:has(.pick:focus-visible) .btn{outline:3px solid var(--orange-hi);outline-offset:2px}
+.reading{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:16px;font-weight:600;color:var(--ink)}
+.app-card{margin-top:20px}
+.app-card .verdict .tag{font-size:17px;color:var(--ink);overflow-wrap:anywhere}
+.app-card .verdict .say{font-size:22px}
+.app-card > .check{margin-top:16px;font-size:16px}
+.app-card .sec{margin-top:26px}
+.app-card .sec > h2{margin-bottom:12px;font-size:21px}
+.app-card > .small{margin-top:18px;max-width:72ch}
+.why-list{display:grid;gap:0;margin:0;padding:0;list-style:none}
+.why-list li{padding:12px 0 12px 20px;border-bottom:1px solid var(--line);position:relative}
+.why-list li::before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:5px;border-radius:3px;background:var(--line2)}
+.why-list .w3::before{background:var(--red)}
+.why-list .w2::before{background:var(--amber)}
+.why-list b{color:var(--ink);font-size:16.5px}
+.why-list p{margin-top:3px;max-width:70ch}
+.why-list .mono{font:500 13.5px var(--font-m);color:var(--muted);overflow-wrap:anywhere}
+.facts{margin-top:20px;border:1px solid var(--line2);border-radius:12px;background:var(--surface)}
+.facts summary{padding:14px 18px;font-weight:700;color:var(--ink);cursor:pointer}
+.facts .in{padding:0 18px 18px}
+.facts pre{margin:0 0 14px;white-space:pre-wrap;overflow-wrap:anywhere;font:400 13.5px/1.65 var(--font-m)}
+@media (max-width:640px){.walk > li{padding-left:42px}.walk > li::before{width:30px;height:30px;font-size:14.5px}.drop{padding:22px 16px}}
+@media print{.walk > li{break-inside:avoid;padding-block:10px}.walk .opts input:not(:checked) + span{display:none}}

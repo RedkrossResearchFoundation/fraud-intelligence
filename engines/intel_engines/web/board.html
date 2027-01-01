@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="engines-token" content="__TOKEN__">
+<title>Board | RedKross Research Foundation</title>
+<link rel="icon" href="crest.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Mukta:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="engines.css">
+<link rel="stylesheet" href="board.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="brand">
+  <div class="in">
+    <a class="logo" href="/">
+      <span class="crest"><img src="crest.png" alt="" width="32" height="32"></span>
+      <span class="word"><b>RedKross <i>Foundation</i></b><small>Research and education</small></span>
+    </a>
+    <nav id="nav" aria-label="Pages of the desk"></nav>
+    <span class="who" id="who"></span>
+    <button class="btn small line" type="button" data-theme-toggle>Light mode</button>
+  </div>
+</header>
+
+<main class="page wide boardpage">
+  <div class="headline">
+    <h1>Board</h1>
+    <p class="hint">Put a number, link, address, wallet or file fingerprint on the board and follow where it leads. Every AI employee and every attached tool is one step you can run on a detail.</p>
+  </div>
+
+  <form class="addbar" id="addform">
+    <label class="grow" for="add">Add details<input type="text" id="add" autocomplete="off" placeholder="Paste anything: a link, a number, an address, a whole message"></label>
+    <label for="addkind">Read it as<select id="addkind"><option value="">Find the kind for me</option></select></label>
+    <button class="btn primary" type="submit">Put on the board</button>
+  </form>
+
+  <button class="btn small line filetoggle noprint" id="filetoggle" type="button" aria-expanded="false" aria-controls="filebar">Save, open, bring in, take out</button>
+  <div class="filebar shut noprint" id="filebar">
+    <label for="name">Name of the board<input type="text" id="name" maxlength="120" placeholder="Board without a name"></label>
+    <button class="btn small" id="save" type="button">Save</button>
+    <label for="open">Open<select id="open"><option value="">A saved board or a case</option></select></label>
+    <button class="btn small line" id="new" type="button">New board</button>
+    <label class="btn small line filepick" for="file">Bring in a file<input id="file" type="file" class="sr"></label>
+    <label for="out">Take out as<select id="out"><option value="">Choose a form</option><option value="tables">Tables for Maltego (zip of CSV)</option><option value="graphml">GraphML (Gephi, yEd, Maltego)</option><option value="stix">STIX 2.1 (MISP, OpenCTI)</option><option value="json">Board file (JSON)</option><option value="svg">Picture (SVG)</option><option value="png">Picture (PNG)</option></select></label>
+    <button class="btn small danger" id="drop" type="button" hidden>Delete this board</button>
+  </div>
+  <p class="ailine" id="say" role="status" aria-live="polite"></p>
+
+  <div class="desk">
+    <section class="stage" aria-label="The board">
+      <div class="stagebar noprint">
+        <div class="seg" role="group" aria-label="Arrange"><button type="button" class="chip" data-lay="spread" aria-pressed="true">Spread</button><button type="button" class="chip" data-lay="circle" aria-pressed="false">Circle</button><button type="button" class="chip" data-lay="kind" aria-pressed="false">By kind</button></div>
+        <div class="seg" role="group" aria-label="View"><button type="button" class="btn small line" id="zin" aria-label="Zoom in">+</button><button type="button" class="btn small line" id="zout" aria-label="Zoom out">−</button><button type="button" class="btn small line" id="fit">Fit</button></div>
+        <label class="check"><input type="checkbox" id="names"> <span>Show what connects</span></label>
+        <label class="check"><input type="checkbox" id="live"> <span>Ask public sources too</span></label>
+        <button type="button" class="btn small line" id="undo" disabled>Undo</button>
+      </div>
+      <div class="canvas" id="canvas">
+        <svg id="svg" role="group" aria-label="Details and their connections. The table below holds the same content."><g id="world"><g id="edges"></g><g id="nodes"></g></g></svg>
+        <p class="empty" id="empty">The board is empty. Paste a link, number, address or wallet above, or open a case.</p>
+      </div>
+      <ul class="legend" id="legend" aria-label="What the shapes and colours mean"></ul>
+      <div class="machine noprint">
+        <label for="machine">Follow traces by itself<select id="machine"></select></label>
+        <button class="btn" id="runmachine" type="button">Start</button>
+        <button class="btn danger" id="stop" type="button" hidden>Stop</button>
+        <p class="hint" id="machinesay"></p>
+      </div>
+    </section>
+
+    <aside class="side" id="side" aria-label="The chosen detail"></aside>
+  </div>
+
+  <div class="tabs under" role="tablist" aria-label="More about this board">
+    <button type="button" role="tab" id="tab-notes" aria-controls="p-notes" aria-selected="true">What the board shows</button>
+    <button type="button" role="tab" id="tab-table" aria-controls="p-table" aria-selected="false">Table</button>
+    <button type="button" role="tab" id="tab-ask" aria-controls="p-ask" aria-selected="false">Ask a question</button>
+    <button type="button" role="tab" id="tab-log" aria-controls="p-log" aria-selected="false">What was done</button>
+  </div>
+  <section id="p-notes" role="tabpanel" aria-labelledby="tab-notes"><div id="notes"></div></section>
+  <section id="p-table" role="tabpanel" aria-labelledby="tab-table" hidden>
+    <div class="tools"><input id="find" type="search" placeholder="Search the details" aria-label="Search the details"><button class="btn small line" id="showhidden" type="button" hidden></button></div>
+    <div class="scroll"><table class="keys" id="table"></table></div>
+  </section>
+  <section id="p-ask" role="tabpanel" aria-labelledby="tab-ask" hidden>
+    <form class="row" id="askform"><input type="text" class="grow" id="question" maxlength="500" placeholder="For example: which details are known as dangerous?" aria-label="Your question about this board"><button class="btn" type="submit">Ask</button></form>
+    <p class="hint">The answer uses only what stands on this board. If nothing fits, it says so.</p>
+    <div id="answer" aria-live="polite"></div>
+  </section>
+  <section id="p-log" role="tabpanel" aria-labelledby="tab-log" hidden><ol class="did" id="log"></ol></section>
+</main>
+<script type="module" src="board.js"></script>
+</body>
+</html>

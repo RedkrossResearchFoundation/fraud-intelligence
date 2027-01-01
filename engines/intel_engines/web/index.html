@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="engines-token" content="__TOKEN__">
+<title>AI employees | RedKross Research Foundation</title>
+<link rel="icon" href="crest.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Mukta:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="engines.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="brand">
+  <div class="in">
+    <a class="logo" href="/">
+      <span class="crest"><img src="crest.png" alt="" width="32" height="32"></span>
+      <span class="word"><b>RedKross <i>Foundation</i></b><small>Research and education</small></span>
+    </a>
+    <nav id="nav" aria-label="Pages of the desk"></nav>
+    <span class="who" id="who"></span>
+    <button class="btn small line" type="button" data-theme-toggle>Light mode</button>
+  </div>
+</header>
+
+<main class="page wide">
+  <h1>AI employees</h1>
+  <p class="lede noprint">Give one case. The chief picks the employees whose material is there, each one looks at it from its own field and shows the proof for what it says, and every finding is then checked by code and by an AI on this computer.</p>
+  <p class="ailine" id="ai" role="status">Looking for an AI on this computer.</p>
+
+  <form class="panel noprint" id="form">
+    <div class="field">
+      <label for="text">What happened?</label>
+      <textarea id="text" maxlength="200000" placeholder="Tell it step by step: who called or wrote, on which day and at what time, how much was paid and to whom."></textarea>
+      <p class="hint">OTPs, PINs, passwords, card and Aadhaar numbers are taken out before anything else happens.</p>
+    </div>
+    <div class="field">
+      <label for="files">Files</label>
+      <div class="drop" id="drop">
+        <input id="files" type="file" multiple>
+        <p class="hint">Statement, chat export, email (.eml), PDF, pictures, recordings, app files, logs. They stay on this computer.</p>
+        <ul class="files" id="filelist"></ul>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="field"><label for="question">Your question (if you have one)</label><input id="question" type="text" maxlength="500" placeholder="Which account got the money?"></div>
+      <div class="field"><label for="own">Your own numbers and IDs</label><input id="own" type="text" maxlength="600" placeholder="98200 12345, me@okaxis"><p class="hint">So that they are not taken for the other side.</p></div>
+    </div>
+    <div class="field"><label for="mode">How deep should the team go?</label><select id="mode"><option value="balanced">Balanced</option></select></div>
+    <fieldset class="fields leave"><legend>What may leave this computer</legend>
+      <div class="opts">
+        <label class="check"><input type="checkbox" id="live"> <span>Ask public sources on the internet. Only the number, address or domain in question is sent, never the story</span></label>
+        <label class="check"><input type="checkbox" id="tools"> <span id="toolsay">Also ask the tools that are attached</span></label>
+      </div>
+    </fieldset>
+    <details class="more">
+      <summary>How to check</summary>
+      <div class="opts">
+        <label class="check"><input type="checkbox" id="useai" checked> <span>AI checks the findings, the important ones first</span></label>
+        <label class="check"><input type="checkbox" id="all"> <span>AI checks every finding (takes longer)</span></label>
+        <label class="check"><input type="checkbox" id="deep"> <span>AI also looks for things itself, one question for each employee (takes much longer)</span></label>
+      </div>
+      <fieldset class="fields"><legend>Fields</legend><div class="chips" id="groups"></div></fieldset>
+      <details class="hosts"><summary>Which sources are asked</summary><ul id="hosts"></ul></details>
+    </details>
+    <div class="row">
+      <button class="btn primary" id="go" type="submit">Give the case to the team</button>
+      <button class="btn line" id="sample" type="button">Try a made-up case</button>
+      <span class="count" id="say" role="status" aria-live="polite"></span>
+      <span class="count" id="clock"></span>
+    </div>
+    <p class="hint" id="guess"></p>
+  </form>
+
+  <section class="wallbox" aria-labelledby="wallh">
+    <h2 id="wallh">The employees</h2>
+    <div class="wall" id="wall"></div>
+    <p class="legend" aria-hidden="true"><span><i class="k l2"></i>important</span><span><i class="k l1"></i>look at this</span><span><i class="k l0"></i>information</span><span><i class="k clear"></i>looked, nothing found</span><span><i class="k none"></i>nothing to work on</span><span><i class="k wait"></i>needs live lookups</span></p>
+  </section>
+
+  <section id="report" hidden></section>
+
+  <section class="noprint" id="pastbox" hidden>
+    <h2>Earlier runs</h2>
+    <ul class="past" id="past"></ul>
+  </section>
+</main>
+<script type="module" src="engines.js"></script>
+</body>
+</html>

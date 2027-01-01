@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="engines-token" content="__TOKEN__">
+<title>Tools, people and log | RedKross Research Foundation</title>
+<link rel="icon" href="crest.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Mukta:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="engines.css">
+<link rel="stylesheet" href="board.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<header class="brand">
+  <div class="in">
+    <a class="logo" href="/">
+      <span class="crest"><img src="crest.png" alt="" width="32" height="32"></span>
+      <span class="word"><b>RedKross <i>Foundation</i></b><small>Research and education</small></span>
+    </a>
+    <nav id="nav" aria-label="Pages of the desk"></nav>
+    <span class="who" id="who"></span>
+    <button class="btn small line" type="button" data-theme-toggle>Light mode</button>
+  </div>
+</header>
+
+<main class="page wide">
+  <h1>Tools, people and log</h1>
+  <p class="lede">Attach the services your team has a key for. An employee then asks its own tools about one number, address, site or file at a time. Keys stay in one file on this computer and are never shown again.</p>
+  <p class="ailine" id="say" role="status" aria-live="polite"></p>
+
+  <nav class="jump" aria-label="On this page"><a href="#status">Status</a><a href="#setup">Set up keys</a><a href="#attached">Tools</a><a href="#ai">AI models</a><a href="#mine">Your own tool</a><a href="#own">Your own systems</a><a href="#people">People and roles</a><a href="#log">Log</a><a href="#team">Who uses what</a></nav>
+
+  <section id="status"><h2>Status</h2>
+    <dl class="tiles" id="tiles"></dl>
+    <div class="row"><button class="btn primary" id="checkall" type="button">Test everything now</button><span class="count" id="checksay" role="status" aria-live="polite"></span><span class="count" id="checkclock"></span></div>
+    <p class="hint">One tap reads the keys in .env.local once more and asks every usable tool one harmless test question, so you see what really answers and how fast. Each test counts as one question against that tool's limit of the day.</p>
+    <progress id="checkbar" max="1" value="0" hidden aria-label="Tools that were tested"></progress>
+    <ul class="checks" id="checks"></ul>
+    <div id="failed"></div>
+    <h3>How long a case takes on this computer</h3>
+    <div id="speed"></div>
+  </section>
+
+  <section id="setup"><h2>Set up keys</h2>
+    <p class="hint">No program can open an account for you at thirty services: each wants you to sign in yourself (many accept your Google account), agree to its terms, and then shows your key on its own page. What the desk takes off your hands: give it keys in any form and it works out which tool each belongs to, attaches them and tests them.</p>
+    <form class="panel" id="keysform">
+      <div class="field"><label for="keys">Paste keys in any form</label><textarea id="keys" class="short" spellcheck="false" autocomplete="off" placeholder="A notes file, the lines of a .env file, or the text of a mail that holds a key"></textarea>
+        <p class="hint"><label for="keysfile">Or choose a text file:</label> <input type="file" id="keysfile" accept=".txt,.env,.json,.csv,.md,text/*"></p>
+        <p class="hint">The text goes to the desk on this computer and nowhere else. A key is never tried on a service to find out whose it is: where the text does not say, you choose.</p></div>
+      <div class="row"><button class="btn primary" type="submit">Find the keys in this</button><span class="count" id="keyssay" role="status" aria-live="polite"></span><span class="count" id="keysclock"></span></div>
+      <div id="found"></div>
+    </form>
+    <h3 id="queueh">Still without a key</h3>
+    <p class="hint">Open a tool's page, sign in there, copy the key and paste it here. The tool is tested at once, and the next one waits below.</p>
+    <ul class="queue" id="queue"></ul>
+  </section>
+
+  <section id="attached"><h2>Tools</h2>
+    <div class="tools noprint"><input id="find" type="search" placeholder="Search tools" aria-label="Search tools"><div class="chips" id="show"></div></div>
+    <div id="groups"></div>
+    <h3>Works together with</h3><ul class="plain" id="beside"></ul>
+  </section>
+
+  <section id="ai"><h2>AI models</h2>
+    <p class="hint">The AI reads each finding next to its proof and can lower its grade. It can never raise one. A model on this computer is free and keeps everything here. A model outside gets the text of the case, with codes, passwords and card numbers already taken out, and only after the owner allowed it.</p>
+    <div id="ais"></div>
+  </section>
+
+  <section id="mine"><h2>Your own tool</h2>
+    <p class="hint">Any service that answers a web address with JSON can be attached. Its answer is read as well as code can read an unknown form: the values that sound like a judgment, and every address, site or file named in it.</p>
+    <form class="panel" id="custom">
+      <div class="grid2">
+        <div class="field"><label for="c-name">Name</label><input type="text" id="c-name" maxlength="60" required></div>
+        <div class="field"><label for="c-base">Address</label><input type="text" id="c-base" placeholder="https://tool.example.org" required></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="c-path">Path, with {value} where the detail goes</label><input type="text" id="c-path" value="/lookup/{value}" required></div>
+        <div class="field"><label for="c-key">Key (if it needs one)</label><input id="c-key" type="password" autocomplete="off"></div>
+      </div>
+      <div class="grid2">
+        <div class="field"><label for="c-auth">Where the key goes</label><select id="c-auth"><option value="header">In a header that I name</option><option value="bearer">As Authorization: Bearer</option><option value="query">In the address, under a name</option><option value="none">It needs no key</option></select></div>
+        <div class="field"><label for="c-authname">Name of the header or of the part in the address</label><input type="text" id="c-authname" value="X-API-Key"></div>
+      </div>
+      <fieldset class="fields"><legend>It can be asked about</legend><div class="chips" id="c-kinds"></div></fieldset>
+      <div class="row"><button class="btn primary" type="submit">Attach this tool</button></div>
+    </form>
+  </section>
+
+  <section id="own"><h2>Your own systems</h2>
+    <p class="hint">Sites you own or are allowed to test, one in each line. Only these can be walked through with ZAP. Nothing on this desk scans or tests a system of somebody else.</p>
+    <div class="panel"><div class="field"><label for="hosts">Sites</label><textarea id="hosts" rows="3" placeholder="shop.example.org"></textarea></div><div class="row"><button class="btn" id="savehosts" type="button">Keep this list</button></div></div>
+  </section>
+
+  <section id="people"><h2>People and roles</h2>
+    <p class="hint">The person at this computer is its owner. Everyone else gets a key of their own, which is shown once. With sign-in switched on (ENGINES_SIGN_IN=1) the pages ask each person for their key.</p>
+    <div id="roles"></div>
+    <div id="persons"></div>
+    <form class="panel" id="addperson" hidden>
+      <div class="grid2"><div class="field"><label for="p-name">Name</label><input type="text" id="p-name" maxlength="80" required></div><div class="field"><label for="p-role">Role</label><select id="p-role"></select></div></div>
+      <div class="row"><button class="btn primary" type="submit">Add this person</button></div>
+      <p class="note" id="newkey" hidden></p>
+    </form>
+  </section>
+
+  <section id="log"><h2>Log</h2>
+    <p class="hint">Everything that changes something or leaves this computer, with the name of the person. Keys are never written here.</p>
+    <div class="scroll"><table class="keys" id="logtable"></table></div>
+  </section>
+
+  <section id="team"><h2>Who uses what</h2>
+    <p class="hint">Every employee with its own skills, and the outside tools it may ask.</p>
+    <div id="staff"></div>
+  </section>
+</main>
+<script type="module" src="tools.js"></script>
+</body>
+</html>

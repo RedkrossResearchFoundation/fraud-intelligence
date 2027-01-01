@@ -1,0 +1,23 @@
+/* The "Explain simply" box: one quiet strip until someone taps it, then large, well-spaced text, one sentence to a line. */
+.xp{margin-top:16px;padding:10px 14px;border:1px solid color-mix(in srgb,var(--teal) 45%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--teal) 7%,var(--surface))}
+.xp-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.xp-name{font-weight:700;font-size:15px;color:var(--ink)}
+.xp-langs{display:flex;flex-wrap:wrap;gap:6px}
+.xp .chip{white-space:normal;text-align:left;padding-block:6px;line-height:1.35}
+.xp-out{margin-top:14px;padding-bottom:4px}
+.xp-text{display:grid;gap:9px;max-width:66ch;font-size:17px;line-height:1.6;color:var(--ink)}
+.xp-text p{margin:0}
+.xp-text .said{border-radius:5px;background:color-mix(in srgb,var(--amber) 28%,transparent);box-shadow:0 0 0 4px color-mix(in srgb,var(--amber) 28%,transparent)}
+.xp-text.care{padding:16px 18px;border-radius:10px;background:color-mix(in srgb,var(--amber) 16%,var(--surface));font-weight:500}
+.xp-wait{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.xp-bad{color:var(--red)}
+.xp-q{margin:20px 0 10px;padding-top:16px;border-top:1px solid var(--line);font-size:15.5px;color:var(--text);overflow-wrap:anywhere}
+.xp-q b{color:var(--ink)}
+.xp-src{margin:12px 0 0;max-width:72ch;font-size:14px;color:var(--muted)}
+.xp-tools{margin-top:10px}
+.xp-tools:empty{display:none}
+.xp-ask{margin-top:16px}
+.xp-line{display:flex;gap:8px}
+.xp-line input{min-width:0}
+.xp-line .btn{flex:none;min-height:46px}
+@media (max-width:640px){.xp .chip,.xp .btn,.help .btn.small,.help .chip{min-height:44px}}

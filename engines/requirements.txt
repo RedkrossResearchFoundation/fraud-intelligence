@@ -1,0 +1,9 @@
+phonenumbers>=8.13
+Pillow>=10.0
+numpy>=1.26
+pypdf>=4.0
+openpyxl>=3.1
+networkx>=3.2
+pefile>=2023.2.7
+dnspython>=2.4
+rapidfuzz>=3.0

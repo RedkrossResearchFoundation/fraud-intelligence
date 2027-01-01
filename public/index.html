@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India financial crime attack matrix</title>
+<meta name="description" content="Follow a scam step by step, see how it was caught in a real case, and learn how to spot and stop it. 838 techniques from the RedKross Research Foundation.">
+<meta name="claude:search" content="RedKross Research Foundation's matrix of how financial fraud, cybercrime and money laundering run as one supply chain in India, in the style of the MITRE ATT&amp;CK Navigator. It holds 838 techniques and 3,423 variants in 20 stages, from patterns seen in India and worldwide between 2000 and 2026. A step-by-step view lets anyone pick one of 112 attack patterns and follow it stage by stage; the full matrix view lets analysts filter, trace attacks and build their own layers with scores, colours and notes. Also known as a fraud kill chain, TTP matrix or threat map.">
+<link rel="icon" href="crest.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Mukta:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="explain.css">
+<link rel="stylesheet" href="matrix.css">
+<script src="theme.js"></script>
+<script src="explain-slot.js"></script>
+</head>
+<body>
+<header class="brand">
+  <div class="in">
+    <a class="logo" href="https://redkross.org.in/">
+      <span class="crest"><img src="crest.png" alt="" width="38" height="38"></span>
+      <span class="word"><b>RedKross <i>Foundation</i></b><small>Research and education</small></span>
+    </a>
+    <nav aria-label="Fraud intelligence">
+      <a class="hl" href="/help">Get help</a>
+      <a href="/" aria-current="page">Attack matrix</a>
+      <a href="/check">Scam checker</a>
+      <a href="/phone">Phone check</a>
+      <a href="/studies">Case studies</a>
+      <a href="/report">Report a scam</a>
+    </nav>
+    <button class="btn small line" type="button" data-theme-toggle>Light mode</button>
+    <a class="btn small line donate" href="https://academy.redkross.org.in/donate?from=foundation">Donate</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>India Financial Crime Attack Matrix</h1>
+    <p class="lede">Follow a scam step by step, and see where it can be stopped.</p>
+    <p class="figures"><span id="nTech">838 techniques</span> and <span id="nVar">3,423 variants</span> in <span id="nTac">20 tactics</span>, with <span id="nPat">112 attack patterns</span> and <span id="nStudy">182 case studies</span>, from India and worldwide, 2000 to 2026.</p>
+    <p class="tools" id="tools"><a class="btn primary" id="solveBtn" href="/solve" target="_blank" rel="noopener">How to solve this</a></p>
+  </div>
+  <p class="urgent"><b>Lost money just now?</b> Call <a href="tel:1930">1930</a> at once, tell your bank, then report it on <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">cybercrime.gov.in</a>. <a class="btn small" href="/help">Get help step by step</a> <span class="also" lang="hi">हिन्दी में भी</span></p>
+</section>
+
+<div class="barwrap" id="barwrap">
+  <div class="bar" role="search">
+    <div class="barrow">
+      <label class="find" for="q">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+        <input id="q" type="search" placeholder="What happened? Try OTP, parcel, loan app" aria-label="Search scams and techniques" autocomplete="off">
+      </label>
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" data-view="simple" aria-pressed="true">Step by step</button>
+        <button type="button" data-view="matrix" aria-pressed="false">Full matrix</button>
+      </div>
+      <button class="btn" id="moreBtn" type="button" aria-expanded="false" aria-controls="more">Filters</button>
+    </div>
+    <div class="more" id="more" hidden>
+      <label>Crime type <select id="crime"><option value="">All crime types</option></select></label>
+      <label>Follow one scam <select id="chain"><option value="">Any scam</option></select></label>
+      <label>Follow a real case <select id="study"><option value="">Any case</option></select></label>
+      <label>Part of the journey <select id="tier"><option value="">Start to finish</option></select></label>
+      <label>Where it was seen <select id="scope"><option value="">India and worldwide</option><option value="in">India matrix rows</option><option value="ww">Worldwide additions</option><option value="new">Added in December 2026</option></select></label>
+      <label class="check"><input type="checkbox" id="ai"> Only techniques that AI tools make stronger</label>
+      <button class="btn" id="reset" type="button">Clear all filters</button>
+    </div>
+    <div class="now" id="now"><span id="drops" class="chips"></span><span id="count" aria-live="polite"></span><span id="ctx"></span></div>
+  </div>
+</div>
+
+<main>
+<div class="stagewrap" id="simple">
+  <nav id="rail" aria-label="The 20 stages of a scam"></nav>
+  <section id="panel" tabindex="-1" aria-label="What you picked"></section>
+</div>
+
+<div class="gridwrap" id="wide" hidden>
+  <p class="say">Each column is one stage, from getting ready on the left to the cash-out on the right. Scroll sideways to see all 20. Tap any box to read it.</p>
+  <details class="kit" id="kit">
+    <summary>Analyst tools: heatmaps, your own layers, sorting and size</summary>
+    <section class="nav" aria-label="Analyst tools">
+      <label>Layer <select id="layer"></select></label>
+      <input id="layerName" type="text" aria-label="Layer name" maxlength="60" hidden>
+      <button class="btn small" id="layerNew" type="button">New layer</button>
+      <button class="btn small" id="layerDel" type="button" hidden>Delete layer</button>
+      <label>Size <select id="layout"><option value="standard">Standard</option><option value="compact">Compact</option><option value="mini">Mini</option></select></label>
+      <label>Sort <select id="sort"><option value="id">By ID</option><option value="name">A to Z</option><option value="score">By score</option></select></label>
+      <label class="check"><input type="checkbox" id="subs"> Show variants</label>
+      <label class="check"><input type="checkbox" id="hideOff"> Hide dimmed</label>
+      <label class="check"><input type="checkbox" id="select"> Select mode</label>
+      <button class="btn small" id="copyJson" type="button">Copy layer JSON</button>
+      <button class="btn small" id="pasteJson" type="button">Load layer JSON</button>
+      <span id="status" aria-live="polite"></span>
+      <span id="legend"></span>
+    </section>
+  </details>
+  <section class="selbar" id="selbar" aria-label="Annotate the selection" hidden>
+    <strong id="selCount"></strong>
+    <button class="btn small" id="selChain" type="button">Add the followed scam</button>
+    <button class="btn small" id="selVisible" type="button">Add all shown</button>
+    <label>Score <input id="selScore" type="number" min="0" max="100" step="5" placeholder="0 to 100"></label>
+    <span id="selColors" role="group" aria-label="Colour">
+      <button class="swatch" type="button" data-color="1" aria-label="Red" aria-pressed="false"></button>
+      <button class="swatch" type="button" data-color="2" aria-label="Orange" aria-pressed="false"></button>
+      <button class="swatch" type="button" data-color="3" aria-label="Yellow" aria-pressed="false"></button>
+      <button class="swatch" type="button" data-color="4" aria-label="Green" aria-pressed="false"></button>
+      <button class="swatch" type="button" data-color="5" aria-label="Blue" aria-pressed="false"></button>
+      <button class="swatch" type="button" data-color="6" aria-label="Violet" aria-pressed="false"></button>
+      <button class="swatch" type="button" data-color="0" aria-label="No colour" aria-pressed="false">×</button>
+    </span>
+    <input id="selNote" type="text" placeholder="Note" aria-label="Note" maxlength="200">
+    <button class="btn small primary" id="selApply" type="button">Apply to selection</button>
+    <button class="btn small" id="selToggle" type="button">Disable or enable</button>
+    <button class="btn small" id="selWipe" type="button">Remove annotations</button>
+    <button class="btn small" id="selClear" type="button">Clear selection</button>
+  </section>
+  <div id="matrix" tabindex="0" role="region" aria-label="Attack matrix, scrolls sideways and down"><div id="gridHead"></div><div id="grid"></div></div>
+</div>
+</main>
+
+<footer class="foot">
+  <div class="in">
+    <div class="idc">
+      <img src="crest.png" alt="RedKross Research Foundation crest" width="52" height="52">
+      <div>
+        <p class="wm">RedKross <span>Research Foundation</span></p>
+        <p>Initiate. Innovate. Impact.</p>
+        <p>Section 8 company, CIN U85499HR2026NPL144741. Registered office: Panipat, Haryana, India.</p>
+      </div>
+    </div>
+    <div>
+      <h3>Using this page</h3>
+      <p>"Step by step" follows one scam, or opens one stage at a time. "Full matrix" shows all 20 stages side by side, with the analyst tools. Tap any technique to read it. "How to solve this" opens the solving plans for whatever is on screen.</p>
+      <p>In the full matrix, shift-tap or turn on Select mode to score, colour or note techniques in a layer of your own. Layers stay in this browser only: copy the layer JSON to keep or share one. Search "mitre T1566" to find the rows mapped to that MITRE technique.</p>
+    </div>
+    <div>
+      <h3>About the content</h3>
+      <p>A defender's reference: patterns, warning signs, protection and Indian law, with no operational detail. Section references are indicative. Rows marked "Worldwide" come from patterns reported outside India, and their law section gives the Indian law that would apply. Case studies are real, published cases. "Seen in this case" means the step was reported there. "Closest case" means no direct public case was found, and the note says how it differs.</p>
+      <p>Modelled on the ATT&amp;CK Navigator layout; not a MITRE publication. The links to MITRE ATT&amp;CK v20.2 and ATLAS are RedKross's own mapping, and the IDs on this page are this matrix's own numbers, not MITRE's.</p>
+    </div>
+    <div>
+      <h3>RedKross</h3>
+      <ul>
+        <li><a href="https://redkross.org.in/about">About the foundation</a></li>
+        <li><a href="https://redkross.org.in/research">Research</a></li>
+        <li><a href="https://cybersecurity.redkross.org.in/">Cybersecurity</a></li>
+        <li><a href="https://psychology.redkross.org.in/">Psychology</a></li>
+        <li><a href="https://academy.redkross.org.in/">Academy</a></li>
+        <li><a href="https://redkross.org.in/transparency">Transparency</a></li>
+        <li><a href="https://redkross.org.in/governance">Governance and ethics</a></li>
+        <li><a href="https://redkross.org.in/partners">Partner with us</a></li>
+        <li><a href="https://academy.redkross.org.in/donate?from=foundation">Donate</a></li>
+        <li><a href="https://redkross.org.in/contact">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+  <p class="copy">© 2026 RedKross Research Foundation</p>
+</footer>
+
+<aside id="detail" hidden role="dialog" aria-labelledby="dName">
+  <div class="dhead">
+    <div class="top"><p id="dMeta"></p><button class="btn small" id="dClose" type="button">Close</button></div>
+    <h2 id="dName"></h2>
+    <div class="tabs2" role="tablist" aria-label="About this technique">
+      <button type="button" role="tab" id="tab-spot" aria-controls="pane-spot">Spot and stop it</button>
+      <button type="button" role="tab" id="tab-case" aria-controls="pane-case">Real case</button>
+      <button type="button" role="tab" id="tab-act" aria-controls="pane-act">What to do</button>
+      <button type="button" role="tab" id="tab-more" aria-controls="pane-more">Details</button>
+    </div>
+  </div>
+  <div class="dbody" id="dBody">
+    <div role="tabpanel" id="pane-spot" aria-labelledby="tab-spot">
+      <p class="big" id="dDesc"></p>
+      <p class="small" id="dVariant" hidden></p>
+      <div id="dExplain"></div>
+      <p class="small" id="dAi" hidden>AI tools make this cheaper to run or more convincing.</p>
+      <div class="stepper" id="dStep" hidden></div>
+      <p id="dSolve"></p>
+      <h3>Warning signs</h3><ul class="dots" id="dDetect"></ul>
+      <h3>How to stop it</h3><ul class="dots" id="dMit"></ul>
+      <h3>Used in</h3><div class="chips" id="dCrimes"></div>
+    </div>
+    <div role="tabpanel" id="pane-case" aria-labelledby="tab-case" hidden>
+      <section id="dStudy" aria-label="Case study">
+        <p class="cs-title" id="sTitle"></p>
+        <p class="cs-tags" id="sTags"></p>
+        <p class="cs-note" id="sNote"></p>
+        <h4>What happened</h4><p id="sWhat"></p>
+        <h4>How it came out</h4><p id="sHow"></p>
+        <h4>How it was investigated</h4><ol id="sSteps"></ol>
+        <h4>Result</h4><p id="sResult"></p>
+        <p class="cs-lesson"><b>Lesson:</b> <span id="sLesson"></span></p>
+        <div id="sExplain"></div>
+        <p class="note" id="sCare" hidden>If something like this has happened to you, it is not your fault and help is free: 1930 for cybercrime, 14416 (Tele-MANAS) to talk to someone, 112 in an emergency.</p>
+        <p class="small" id="sSources"></p>
+        <p class="small" id="sChecked"></p>
+        <div class="chips" id="sMore"></div>
+      </section>
+    </div>
+    <div role="tabpanel" id="pane-act" aria-labelledby="tab-act" hidden>
+      <h3>First response in India</h3><ul class="dots" id="dResp"></ul>
+      <p class="small">By crime type. General information, not legal advice.</p>
+      <h3>Who can act</h3><p id="dAct"></p>
+      <h3>Who is harmed</h3><p id="dHarm"></p>
+      <h3 id="dLawH">Indian law</h3><ul class="dots" id="dLaw"></ul>
+      <p class="small">Section references are indicative. Check them against the current bare acts.</p>
+    </div>
+    <div role="tabpanel" id="pane-more" aria-labelledby="tab-more" hidden>
+      <h3>Where it sits</h3><p id="dStage"></p>
+      <p class="small" id="dSeen"></p>
+      <div id="dFlowWrap"><h3>Usually comes after</h3><div class="chips" id="dBefore"></div><h3>Usually leads to</h3><div class="chips" id="dAfter"></div></div>
+      <div id="dChainsWrap"><h3>Scams that use it</h3><div class="chips" id="dChains"></div></div>
+      <div id="dSubsWrap"><h3>Variants</h3><div class="chips" id="dSubs"></div></div>
+      <h3>References</h3><p class="small" id="dFacts"></p><ul id="dRefs"></ul>
+      <h3>Your layer</h3><p id="dAnn"></p>
+      <p style="margin-top:12px"><button class="btn small" id="dSelect" type="button">Select for annotation</button></p>
+    </div>
+  </div>
+</aside>
+<div id="modal" hidden role="dialog" aria-labelledby="mTitle">
+  <div class="box">
+    <h2 id="mTitle"></h2>
+    <textarea id="mText" aria-label="Layer JSON" spellcheck="false"></textarea>
+    <p id="mMsg"></p>
+    <div class="row"><button class="btn" id="mClose" type="button">Close</button><button class="btn primary" id="mLoad" type="button">Load as a new layer</button></div>
+  </div>
+</div>
+
+<script src="ttps.js"></script>
+<script src="subs.js"></script>
+<script src="attacks.js"></script>
+<script src="context.js"></script>
+<script src="frameworks.js"></script>
+<script src="casestudies.js"></script>
+<script src="solving.js"></script>
+<script>
+// Data: ttps.js (tactics, crime types, techniques), subs.js (variants), attacks.js (references, attack patterns),
+// context.js (extended references, laws, frameworks, official bodies and context by crime type), frameworks.js (MITRE mapping, new rows),
+// casestudies.js (real cases, and which one goes with each technique), solving.js (how to work each kind of case).
+for (const k of Object.keys(SUBS)) SUBS[k] = SUBS[k].split("; ");
+const NSUBS = Object.values(SUBS).reduce((n, a) => n + a.length, 0);
+const byId = new Map(T.map(t => [t[0], t]));
+const chainById = new Map(CHAINS.map(c => [c[0], c]));
+const tacticByNo = new Map(TACTICS.map(t => [t[0].slice(2), t]));
+const tacticOf = id => tacticByNo.get(id.slice(0, 2));
+const inScope = t => !state.scope || (state.scope === "new" ? isNew(t[0]) : (state.scope === "ww") === !!t[9]);
+const subId = (pid, i) => pid + "." + String(i + 1).padStart(3, "0");
+const nameOf = id => { const [p, s] = id.split("."); return s ? SUBS[p][Number(s) - 1] : byId.get(p)[1]; };
+const known = id => { const [p, s] = String(id).split("."); return byId.has(p) && (!s || !!(SUBS[p] && SUBS[p][Number(s) - 1])); };
+const $ = id => document.getElementById(id);
+
+const KEY = "ifcm-navigator-v1";
+const COLORS = ["", "red", "orange", "yellow", "green", "blue", "violet"];
+const LAYERVIEWS = [
+  ["plain", "Plain matrix", ""],
+  ["heat-attacks", "Heatmap: attack patterns using each technique", "attack patterns"],
+  ["heat-refs", "Heatmap: case references", "references"],
+  ["heat-subs", "Heatmap: number of variants", "variants"]
+];
+const LAYOUTS = ["standard", "compact", "mini"], SORTS = ["id", "name", "score"], TABS = ["spot", "case", "act", "more"];
+
+// Everyday names for the 20 stages and the three parts of the journey. The official names stay beside them.
+const STAGE = {
+  TA01: "Finding victims", TA02: "Getting the tools ready", TA03: "First contact", TA16: "Playing on trust and fear",
+  TA04: "Running the scam", TA17: "Breaking into systems", TA05: "Keeping victims hooked", TA06: "Getting more control",
+  TA07: "Slipping past checks", TA18: "Switching off the alarms", TA08: "Stealing OTPs and passwords", TA09: "Seeing how much there is",
+  TA19: "Setting up the transfer", TA10: "Spreading to others", TA11: "Taking the money or data", TA12: "Running the gang",
+  TA13: "Moving the money away", TA14: "Turning it into cash", TA20: "Blocking the refund", TA15: "The damage done"
+};
+const PART = {up: "Getting ready", mid: "The attack", down: "Taking the money"};
+// The home view opens with these; every other scam is listed under them by crime type.
+const FIRST = ["digital-arrest", "trading-app", "care-kyc", "advance-fee", "loan-app", "classifieds", "sim-swap", "sextortion", "boss-scam"];
+const CRIME_ORDER = ["FF", "IS", "ID", "OA", "CR", "BF", "IN", "CY", "DT", "TX", "ML", "DR", "AI"];
+// Hindi and Hinglish words people type, with the English words the data uses.
+const ALSO = {
+  paisa: ["money", "payment"], paise: ["money", "payment"], rupaye: ["money"], naukri: ["job"], kaam: ["job", "work"], karz: ["loan"], karza: ["loan"], udhaar: ["loan"], udhar: ["loan"],
+  giraftari: ["arrest"], giraftar: ["arrest"], pulis: ["police"], bijli: ["electricity", "bill payment"], shaadi: ["matrimon", "romance"], shadi: ["matrimon", "romance"], pyaar: ["romance"], pyar: ["romance"],
+  nakli: ["fake", "counterfeit"], farzi: ["fake"], jhootha: ["false", "fake"], khata: ["account"], khate: ["account"], inaam: ["prize", "lottery"], inam: ["prize", "lottery"], nivesh: ["invest"], bima: ["insurance"],
+  nasha: ["drug"], vasuli: ["recovery", "collection"], wasuli: ["recovery", "collection"], dhamki: ["threat"], dhokha: ["fraud", "scam"], thagi: ["fraud", "scam"], chori: ["theft", "stolen"], kiraya: ["rent"], ladki: ["sextortion", "romance"],
+  gahak: ["customer"], grahak: ["customer"], dukaan: ["shop", "merchant"], dukan: ["shop", "merchant"], sona: ["gold"], photo: ["image", "photo"], tasveer: ["image"], noukri: ["job"], sarkari: ["government"], yojana: ["scheme"], chunav: ["election"], beti: ["relative"], beta: ["relative"], rishtedar: ["relative"],
+  whatsapp: ["chat", "messag"], gpay: ["upi"], phonepe: ["upi"], paytm: ["upi", "wallet"], courier: ["parcel"], fedex: ["parcel"], aadhar: ["aadhaar"], adhaar: ["aadhaar"], adhar: ["aadhaar"], sebi: ["sebi", "trading"], lottery: ["prize"], fir: ["police", "complaint"], bijlee: ["electricity"], loan: ["lending", "lender"], job: ["recruit", "employment"], otp: ["one time", "code stealing"], bitcoin: ["crypto"], shares: ["stock", "trading"], share: ["stock", "trading"],
+  "पैसा": ["money", "payment"], "पैसे": ["money", "payment"], "नौकरी": ["job"], "लोन": ["loan"], "कर्ज": ["loan"], "पुलिस": ["police"], "गिरफ्तारी": ["arrest"], "गिरफ्तार": ["arrest"], "बिजली": ["electricity"], "शादी": ["matrimon", "romance"],
+  "नकली": ["fake", "counterfeit"], "फर्जी": ["fake"], "खाता": ["account"], "इनाम": ["prize", "lottery"], "लॉटरी": ["lottery"], "निवेश": ["invest"], "बीमा": ["insurance"], "धमकी": ["threat"], "ओटीपी": ["otp"], "आधार": ["aadhaar"], "सिम": ["sim"], "पार्सल": ["parcel"], "क्यूआर": ["qr"], "यूपीआई": ["upi"], "बैंक": ["bank"]
+};
+const FILLER = new Set("a an the my me i is was were to of in on for and with from by at it this that ka ki ke ko se ne me mein main mera meri mere mujhe hai hain tha thi ho hua hui gaya gayi ek kya kaise pe par wala wali aur ya kar karke rahe raha".split(" "));
+
+const state = {q: "", crime: "", tier: "", scope: "", ai: false, chain: "", study: "", shown: "", open: "", view: "simple", stage: "", tab: "spot", all: false, layer: "plain", layout: "standard", sort: "id", subs: false, hideOff: false, select: false};
+let layers = [];        // the viewer's own layers: [{name, t: {id: {s: score, c: colour index, n: note, off: true}}}]
+const sel = new Set(), expanded = new Set();
+let picked = null;      // colour chosen in the selection bar: null leaves colour alone, 0 clears it
+let found = null;       // the last result of match(): which techniques and variants pass the filters
+const SOLVE = $("solveBtn");
+let gridBuilt = false;  // the wide grid is built the first time someone opens it
+
+function h(tag, props, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})) {
+    if (k === "class") n.className = v;
+    else if (k === "text") n.textContent = v;
+    else if (v != null && v !== false) n.setAttribute(k, v);
+  }
+  for (const kid of kids) if (kid != null) n.append(kid);
+  return n;
+}
+
+// References: a technique's own cases and the cases of every attack it appears in, then the official body.
+function caseRefs(t) {
+  const keys = new Set((t[8] || "").split(" ").filter(Boolean));
+  for (const c of CHAINS) if (c[4].split(" ").includes(t[0])) for (const k of c[5].split(" ")) keys.add(k);
+  return [...keys].filter(k => CASES[k]).map(k => CASES[k]);
+}
+// Every reference for a technique as one list. context.js groups them: cases, laws cited, frameworks, official bodies.
+const refsFor = t => refGroups(t, caseRefs(t)).flatMap(g => g[1]);
+
+// Built-in heatmaps: a raw count per technique.
+const HEAT = {};
+for (const [key, f] of Object.entries({
+  "heat-attacks": id => CHAINS.filter(c => c[4].split(" ").includes(id)).length,
+  "heat-refs": id => caseRefs(byId.get(id)).length,
+  "heat-subs": id => (SUBS[id] || []).length
+})) {
+  const m = new Map(T.map(t => [t[0], f(t[0])]));
+  HEAT[key] = {m, max: Math.max(1, ...m.values())};
+}
+
+const userLayer = () => state.layer[0] === "u" ? layers[Number(state.layer.slice(1))] || null : null;
+function ensureUser() {
+  if (userLayer()) return userLayer();
+  if (!layers.length) layers.push({name: "My layer", t: {}});
+  state.layer = "u0";
+  renderLayers();
+  return layers[0];
+}
+// The value shown on a cell: {raw, pct}. A user layer shows its scores; a heatmap shows its counts.
+function valueOf(id) {
+  const L = userLayer();
+  if (L) { const a = L.t[id]; return a && a.s != null ? {raw: a.s, pct: a.s} : null; }
+  const hm = HEAT[state.layer];
+  if (!hm || id.includes(".")) return null;
+  const raw = hm.m.get(id) || 0;
+  return raw ? {raw, pct: raw / hm.max * 100} : null;
+}
+
+function save() {
+  try {
+    localStorage.setItem(KEY, JSON.stringify({layers, layer: state.layer, layout: state.layout, sort: state.sort, subs: state.subs, hideOff: state.hideOff, view: state.view}));
+  } catch (e) { /* storage is a convenience; the page works without it */ }
+}
+function cleanLayers(list) {
+  if (!Array.isArray(list)) return [];
+  return list.filter(L => L && typeof L.name === "string" && L.t && typeof L.t === "object").map(L => {
+    const t = {};
+    for (const [id, a] of Object.entries(L.t)) {
+      if (!known(id) || !a || typeof a !== "object") continue;
+      const b = {};
+      if (typeof a.s === "number") b.s = Math.max(0, Math.min(100, Math.round(a.s)));
+      if (a.c >= 1 && a.c <= 6) b.c = Number(a.c);
+      if (typeof a.n === "string" && a.n) b.n = a.n.slice(0, 200);
+      if (a.off) b.off = true;
+      if (Object.keys(b).length) t[id] = b;
+    }
+    return {name: L.name.slice(0, 60), t};
+  });
+}
+function flash(msg) {
+  $("status").textContent = msg;
+  setTimeout(() => { if ($("status").textContent === msg) $("status").textContent = ""; }, 4000);
+}
+
+const num = n => n.toLocaleString("en-IN");
+const many = (n, word) => num(n) + " " + word + (n === 1 ? "" : "s");
+const sentence = s => s.charAt(0).toUpperCase() + s.slice(1);
+const firstSentence = s => (/^.*?[.!?](?=\s|$)/.exec(s) || [s])[0];
+// The data keeps several points in one line, split by semicolons. People read them better as a list.
+const points = s => s.replace(/\.$/, "").split(/;\s+/).filter(Boolean).map(x => h("li", {text: sentence(x)}));
+const stepsOf = c => c[4].split(" ");
+
+function tq(id, name, t, sub) {
+  if (sub) return h("button", {class: "tq sub", type: "button", "data-id": id, "data-name": name.toLowerCase()}, name);
+  return h("button", {class: "tq", type: "button", "data-id": id}, h("span", {text: name}),
+    h("span", {class: "ln"}, h("span", {class: "tid", text: "T" + id}), t[7] ? h("span", {title: "AI tools make it stronger", text: "AI"}) : null, t[9] ? h("span", {title: "Reported outside India", text: "Worldwide"}) : null));
+}
+function buildControls() {
+  for (const [code, name] of Object.entries(CRIMES)) $("crime").append(h("option", {value: code, text: name}));
+  for (const [tier, name] of Object.entries(PART)) $("tier").append(h("option", {value: tier, text: name}));
+  for (const code of CRIME_ORDER) {
+    const list = CHAINS.filter(c => c[2] === code);
+    if (list.length) $("chain").append(h("optgroup", {label: CRIMES[code]}, ...list.map(c => h("option", {value: c[0], text: c[1]}))));
+  }
+  for (const [code, label] of [["IN", "India"], ["WW", "Worldwide"]]) {
+    const list = Object.entries(STUDIES).filter(e => e[1][1] === code).sort((a, b) => a[1][2].localeCompare(b[1][2]));
+    $("study").append(h("optgroup", {label}, ...list.map(([k, s]) => h("option", {value: k, text: s[2]}))));
+  }
+  $("nTech").textContent = num(T.length) + " techniques";
+  $("nVar").textContent = num(NSUBS) + " variants";
+  $("nTac").textContent = TACTICS.length + " tactics";
+  $("nPat").textContent = CHAINS.length + " attack patterns";
+  $("nStudy").textContent = Object.keys(STUDIES).length + " case studies";
+}
+// The line of 20 stops.
+function buildRail() {
+  $("rail").append(h("button", {class: "home", type: "button", id: "home", text: "All " + CHAINS.length + " scams and crimes"}));
+  for (const [tier, name] of Object.entries(PART)) {
+    $("rail").append(h("section", {class: "leg " + tier}, h("h2", {text: name}), h("ol", null, ...TACTICS.filter(t => t[3] === tier).map(ta =>
+      h("li", null, h("button", {class: "stage", type: "button", "data-stage": ta[0]}, h("span", {class: "stop"}), h("span", {text: STAGE[ta[0]]}), h("span", {class: "ct"})))))));
+  }
+}
+function buildMatrix() {
+  if (gridBuilt) return;
+  gridBuilt = true;
+  const head = $("gridHead"), grid = $("grid");
+  for (const g of [head, grid]) g.style.setProperty("--cols", TACTICS.length);
+  for (const [tier, label] of Object.entries(PART)) {
+    const band = h("div", {class: "band " + tier}, h("span", {text: label}));
+    band.style.gridColumn = "span " + TACTICS.filter(t => t[3] === tier).length;
+    head.append(band);
+  }
+  for (const ta of TACTICS) {
+    head.append(h("div", {class: "th " + ta[3], title: ta[2]}, h("h3", {text: STAGE[ta[0]]}), h("span", {text: ta[1] + ", " + ta[0]}), h("span", {id: "n-" + ta[0]})));
+    const col = h("div", {class: "col"});
+    for (const t of T) {
+      if (tacticOf(t[0]) !== ta) continue;
+      const subs = SUBS[t[0]], hd = h("div", {class: "head"}, tq(t[0], t[1], t));
+      const cell = h("div", {class: "cell"}, hd);
+      if (subs) {
+        hd.append(h("button", {class: "exp", type: "button", "data-exp": t[0], "aria-expanded": "false", "aria-label": many(subs.length, "variant") + " of " + t[1], title: "Show " + many(subs.length, "variant"), text: "+" + subs.length}));
+        cell.append(h("div", {class: "subs", hidden: ""}, ...subs.map((n, i) => tq(subId(t[0], i), n, null, true))));
+      }
+      col.append(cell);
+    }
+    grid.append(col);
+  }
+}
+
+function renderLayers() {
+  const s = $("layer");
+  if (state.layer[0] === "u" && !userLayer()) state.layer = "plain";
+  const g1 = h("optgroup", {label: "Views"}, ...LAYERVIEWS.map(v => h("option", {value: v[0], text: v[1]})));
+  const g2 = h("optgroup", {label: "My layers"}, ...layers.map((L, i) => h("option", {value: "u" + i, text: L.name})));
+  s.replaceChildren(g1, ...(layers.length ? [g2] : []));
+  s.value = state.layer;
+  const L = userLayer();
+  $("layerName").hidden = !L;
+  $("layerDel").hidden = !L;
+  $("layerDel").dataset.arm = "";
+  $("layerDel").textContent = "Delete layer";
+  if (L) $("layerName").value = L.name;
+}
+function renderLegend() {
+  const L = userLayer(), view = LAYERVIEWS.find(v => v[0] === state.layer), hm = HEAT[state.layer];
+  if (L) $("legend").replaceChildren("Score 0", h("i", {class: "grad"}), "100, or a colour");
+  else if (hm) $("legend").replaceChildren("0", h("i", {class: "grad"}), hm.max + " " + view[2]);
+  else $("legend").replaceChildren();
+}
+
+function setBadge(b, cls, text) {
+  let n = b.querySelector("." + cls);
+  if (text === "") { if (n) n.remove(); return; }
+  if (!n) { n = h("span", {class: cls}); (cls === "sc" && b.querySelector(".ln") || b).append(n); }
+  n.textContent = text;
+}
+// A traced step shows as solid brand orange; otherwise a cell shows its annotation colour, or its heat.
+function decorate(b, id, stepNo, heatK) {
+  const L = userLayer(), a = L ? L.t[id] : null, v = valueOf(id);
+  const hit = stepNo > 0, coloured = !hit && !!(a && a.c), heat = !hit && !coloured && !!v;
+  b.classList.toggle("sel", sel.has(id));
+  b.classList.toggle("hit", hit);
+  b.classList.toggle("dis", !!(a && a.off));
+  b.classList.toggle("tint", coloured || heat);
+  b.dataset.c = a && a.c ? a.c : "";
+  b.style.background = heat ? "color-mix(in srgb, var(--heat) " + Math.round(12 + v.pct * heatK) + "%, var(--surface))" : "";
+  setBadge(b, "step", hit ? String(stepNo) : "");
+  setBadge(b, "sc", v ? v.raw + (a && a.n ? " *" : "") : (a && a.n ? "*" : ""));
+  b.title = "T" + id + " " + nameOf(id) + (a && a.n ? ". Note: " + a.n : "");
+}
+
+// Which techniques and variants pass the filters. Every word typed has to match; if nothing matches every word, the closest rows do.
+// Words match from their start, so "sim" finds SIM swap and not "similar".
+const plain = x => " " + x.toLowerCase().replace(/[^\p{L}\p{M}\p{N}.]+/gu, " ");
+const HAY = new Map(T.map(t => [t[0], plain("t" + t[0] + " " + t[0] + " " + t[1] + " " + t[2] + " " + tacticOf(t[0])[1] + " " + STAGE[tacticOf(t[0])[0]] + " " + (MITRE[t[0]] || "").split(" ").map(m => "mitre " + m).join(" "))]));
+const SUBHAY = new Map(Object.entries(SUBS).map(([id, a]) => [id, a.map(plain)]));
+function wordsOf(q) {
+  const all = plain(q).split(" ").map(w => w.replace(/^\.+|\.+$/g, "")).filter(Boolean), kept = all.filter(w => !FILLER.has(w));
+  return kept.length ? kept : all;
+}
+const hits = (hay, w) => hay.includes(" " + w) || (Object.hasOwn(ALSO, w) && ALSO[w].some(x => hay.includes(" " + x)));
+const hitCount = (hay, words) => words.reduce((n, w) => n + (hits(hay, w) ? 1 : 0), 0);
+function match() {
+  const words = wordsOf(state.q), chain = chainById.get(state.chain), steps = chain ? new Set(stepsOf(chain)) : null;
+  const base = T.filter(t => (!state.crime || t[3].split(" ").includes(state.crime)) && (!state.tier || tacticOf(t[0])[3] === state.tier)
+    && inScope(t) && (!state.ai || !!t[7]) && (!steps || steps.has(t[0])) && (!state.study || studyKeys(t[0]).includes(state.study)));
+  const r = {on: new Set(), subs: new Map(), bySub: new Set(), rank: new Map(), close: false, nSubs: 0, tally: new Map(TACTICS.map(t => [t[0], 0]))};
+  const score = new Map();
+  let best = 0;
+  for (const t of base) {
+    const n = hitCount(HAY.get(t[0]), words), s = (SUBHAY.get(t[0]) || []).map(x => hitCount(x, words)), top = Math.max(n, ...s, 0);
+    score.set(t[0], [n, s]);
+    if (top > best) best = top;
+  }
+  const need = !words.length ? 0 : best;
+  r.close = words.length > 0 && best > 0 && best < words.length;
+  for (const t of base) {
+    if (words.length && !best) break;
+    const id = t[0], [n, s] = score.get(id), main = n >= need;
+    const list = s.map(x => main || x >= need);
+    if (!main && !list.includes(true)) continue;
+    r.on.add(id);
+    r.subs.set(id, list);
+    r.nSubs += list.filter(Boolean).length;
+    if (!main) r.bySub.add(id);
+    const name = plain(t[1]);
+    r.rank.set(id, !words.length ? 0 : name.includes(plain(state.q)) ? 0 : hitCount(name, words) === words.length ? 1 : hitCount(name, words) ? 2 : main ? 3 : 4);
+    r.tally.set(tacticOf(id)[0], r.tally.get(tacticOf(id)[0]) + 1);
+  }
+  return r;
+}
+const filtered = () => found.on.size !== T.length;
+
+function apply() {
+  found = match();
+  renderBar();
+  renderRail();
+  $("simple").hidden = state.view !== "simple";
+  $("wide").hidden = state.view !== "matrix";
+  if (state.view === "matrix") renderMatrix(); else renderPanel();
+  for (const b of document.querySelectorAll(".seg [data-view]")) b.setAttribute("aria-pressed", String(b.dataset.view === state.view));
+  if (state.open) fillDetail(state.open); else placeSolve("");
+  markOpen();
+  document.documentElement.style.setProperty("--barh", $("barwrap").offsetHeight + "px");
+}
+
+// The search bar: what is switched on now, as buttons that switch it off again.
+function renderBar() {
+  const on = [];
+  if (state.chain) on.push(["chain", "Scam: " + chainById.get(state.chain)[1]]);
+  if (state.study) on.push(["study", "Case: " + STUDIES[state.study][2]]);
+  if (state.crime) on.push(["crime", CRIMES[state.crime]]);
+  if (state.tier) on.push(["tier", PART[state.tier]]);
+  if (state.scope) on.push(["scope", {in: "India matrix rows", ww: "Worldwide additions", new: "Added in December 2026"}[state.scope]]);
+  if (state.ai) on.push(["ai", "Stronger with AI"]);
+  $("drops").replaceChildren(...on.map(([k, label]) => h("button", {class: "drop", type: "button", "data-drop": k, title: "Remove this filter", text: label})));
+  $("drops").hidden = !on.length;
+  $("count").textContent = !filtered() ? "" : found.on.size === 0 ? "No technique matches" : num(found.on.size) + " of " + many(T.length, "technique");
+  for (const k of ["crime", "tier", "scope", "chain", "study"]) $(k).value = state[k];
+  $("ai").checked = state.ai;
+  $("moreBtn").textContent = on.length ? "Filters (" + on.length + ")" : "Filters";
+  $("now").hidden = !on.length && !filtered();
+}
+function renderRail() {
+  const chain = chainById.get(state.chain), calls = new Map();
+  if (chain) for (const id of stepsOf(chain)) { const k = tacticOf(id)[0]; calls.set(k, (calls.get(k) || 0) + 1); }
+  const home = state.view === "simple" && !state.stage && !state.chain && !state.study && !state.q;
+  $("home").setAttribute("aria-current", String(home));
+  for (const b of document.querySelectorAll(".stage")) {
+    const k = b.dataset.stage, n = found.tally.get(k);
+    b.classList.toggle("calls", calls.has(k));
+    b.classList.toggle("none", chain ? !calls.has(k) : n === 0);
+    b.setAttribute("aria-current", String(state.stage === k && !state.q && !state.chain && !state.study));
+    b.querySelector(".ct").textContent = chain ? (calls.has(k) ? many(calls.get(k), "step") : "") : n;
+  }
+}
+
+// One technique as a row people can read without opening it.
+function row(t, at) {
+  const n = HEAT["heat-attacks"].m.get(t[0]);
+  const facts = [at ? STAGE[tacticOf(t[0])[0]] : "", n ? "Used in " + many(n, "scam") : "", t[7] ? "Stronger with AI" : "", t[9] ? "Seen outside India" : ""].filter(Boolean).join(". ");
+  return h("button", {class: "it", type: "button", "data-id": t[0]}, h("b", {text: t[1]}), h("span", {class: "d", text: t[2]}), facts ? h("span", {class: "m", text: facts + "."}) : null);
+}
+const common = (a, b) => HEAT["heat-attacks"].m.get(b[0]) - HEAT["heat-attacks"].m.get(a[0]) || (a[0] < b[0] ? -1 : 1);
+function rowList(list, at, cap) {
+  const shown = state.all ? list : list.slice(0, cap);
+  return [h("div", {class: "items"}, ...shown.map(t => row(t, at))),
+    shown.length < list.length ? h("div", {class: "end"}, h("button", {class: "btn", type: "button", "data-all": "1", text: "Show all " + num(list.length)})) : null];
+}
+const nothing = text => h("div", null, h("p", {class: "say", text}), h("div", {class: "end"}, h("button", {class: "btn", type: "button", "data-clear": "1", text: "Clear all filters"})));
+
+function renderPanel() {
+  const p = $("panel");
+  const body = state.q ? viewSearch() : state.chain ? viewChain() : state.study ? viewStudy() : state.stage ? viewStage() : viewHome();
+  p.replaceChildren(...body.flat().filter(Boolean));
+}
+function viewHome() {
+  const ok = c => (!state.crime || c[2] === state.crime);
+  const first = FIRST.map(k => chainById.get(k)).filter(ok), groups = CRIME_ORDER.map(code => [code, CHAINS.filter(c => c[2] === code && ok(c) && !first.includes(c))]).filter(g => g[1].length);
+  const list = cs => h("ul", {class: "names"}, ...cs.map(c => h("li", null, h("button", {type: "button", "data-chain": c[0], text: c[1]}))));
+  return [
+    h("h2", {text: state.crime ? CRIMES[state.crime] + ": pick a scam to follow" : "Which scam do you want to understand?"}),
+    h("p", {class: "say", text: "Pick one and see every step, from the first contact to the missing money. Or pick a stop on the line to see everything that happens at that stage."}),
+    explainSlot({kind: "page", ref: "matrix"}),
+    first.length ? h("div", {class: "picks"}, ...first.map(c => h("button", {class: "pick", type: "button", "data-chain": c[0]}, h("b", {text: c[1]}), h("span", {text: firstSentence(c[3])})))) : null,
+    ...groups.flatMap(([code, cs]) => [h("h3", {text: CRIMES[code]}), list(cs)])
+  ];
+}
+function viewStage() {
+  const i = TACTICS.findIndex(t => t[0] === state.stage), ta = TACTICS[i], prev = TACTICS[i - 1], next = TACTICS[i + 1];
+  const list = T.filter(t => tacticOf(t[0]) === ta && found.on.has(t[0])).sort(common);
+  return [
+    h("h2", {text: STAGE[ta[0]]}),
+    h("p", {class: "say", text: ta[2] + "."}),
+    explainSlot({kind: "stage", ref: ta[0]}),
+    h("p", {class: "off-name", text: "Stage " + (i + 1) + " of " + TACTICS.length + ". Official name: " + ta[1] + " (" + ta[0] + "). " + many(list.length, "technique") + ", the most used first."}),
+    list.length ? rowList(list, false, 24) : nothing("Nothing in this stage matches your filters."),
+    h("div", {class: "end"}, prev ? h("button", {class: "btn line", type: "button", "data-stage": prev[0], text: "Back: " + STAGE[prev[0]]}) : null,
+      next ? h("button", {class: "btn next", type: "button", "data-stage": next[0], text: "Next stage: " + STAGE[next[0]]}) : null)
+  ].flat();
+}
+function viewChain() {
+  const c = chainById.get(state.chain), steps = stepsOf(c);
+  return [
+    h("h2", {text: c[1]}),
+    h("p", {class: "say", text: c[3]}),
+    explainSlot({kind: "pattern", ref: c[0]}),
+    h("p", {class: "tools", id: "pSolve"}),
+    h("p", {class: "off-name", text: many(steps.length, "step") + ", in the order they usually happen. Tap a step to see its warning signs and how to stop it."}),
+    h("ol", {class: "trip"}, ...steps.map((id, i) => {
+      const t = byId.get(id), ta = tacticOf(id);
+      return h("li", {class: ta[3]}, h("button", {type: "button", "data-id": id}, h("span", {class: "no", text: i + 1}), h("span", {class: "w"}, h("span", {class: "at", text: STAGE[ta[0]]}), h("b", {text: t[1]}), h("span", {class: "d", text: t[2]}))));
+    })),
+    h("p", {class: "note"}, h("b", {text: "If this is happening to you: "}), RESP[c[2]], " ", h("a", {href: "/help", text: "Get help step by step"})),
+    h("div", {class: "end"}, h("button", {class: "btn line", type: "button", "data-home": "1", text: "See all scams"}), h("button", {class: "btn line", type: "button", "data-view": "matrix", text: "Show it on the full matrix"}))
+  ];
+}
+function viewStudy() {
+  const k = state.study, s = STUDIES[k];
+  return [
+    h("h2", {text: s[2]}),
+    h("p", {class: "facts"}, ...studyTags(k)),
+    h("p", {class: "say", text: s[6]}),
+    h("p", {class: "say"}, h("b", {text: "Result: "}), s[9]),
+    explainSlot({kind: "study", ref: k}),
+    h("p", {class: "tools", id: "pSolve"}),
+    STUDY_CARE.includes(k) ? h("p", {class: "note", text: $("sCare").textContent}) : null,
+    h("div", {class: "end"}, h("a", {class: "btn line", href: "/studies#" + k, text: "Read how it was investigated"})),
+    ...TACTICS.flatMap(ta => {
+      const list = T.filter(t => tacticOf(t[0]) === ta && found.on.has(t[0]));
+      return list.length ? [h("h3", {text: STAGE[ta[0]]}), h("div", {class: "items", style: "margin-top:0"}, ...list.map(t => row(t)))] : [];
+    })
+  ];
+}
+function viewSearch() {
+  const words = wordsOf(state.q), score = new Map(CHAINS.map(c => [c, hitCount(plain(c[1] + " " + c[3]), words) + (hitCount(plain(c[1]), words) ? .5 : 0)]));
+  const top = Math.max(...score.values()), scams = top ? CHAINS.filter(c => (!state.crime || c[2] === state.crime) && Math.floor(score.get(c)) === Math.floor(top)).sort((a, b) => score.get(b) - score.get(a)).slice(0, 8) : [];
+  // Too few by name: add the scams that use the best-matching techniques.
+  if (scams.length < 4 && !found.close) {
+    const use = c => stepsOf(c).filter(id => found.on.has(id) && found.rank.get(id) <= 1).length;
+    scams.push(...CHAINS.filter(c => !scams.includes(c) && (!state.crime || c[2] === state.crime) && use(c)).sort((a, b) => use(b) - use(a)).slice(0, 5 - scams.length));
+  }
+  const list = T.filter(t => found.on.has(t[0])).sort((a, b) => found.rank.get(a[0]) - found.rank.get(b[0]) || common(a, b));
+  if (!list.length && !scams.length) return [
+    h("h2", {text: "Nothing matches \u201c" + state.q + "\u201d"}),
+    h("p", {class: "say", text: "Try one short word, such as OTP, loan, parcel or crypto. If you have the whole message, the scam checker can read it for you."}),
+    h("div", {class: "end"}, h("a", {class: "btn", href: "/check", text: "Open the scam checker"}), h("button", {class: "btn line", type: "button", "data-clear": "1", text: "Clear all filters"}))
+  ];
+  return [
+    h("h2", {text: "Results for \u201c" + state.q + "\u201d"}),
+    found.close ? h("p", {class: "say", text: "Nothing matches every word, so these are the closest."}) : null,
+    scams.length ? h("h3", {text: "Scams to follow"}) : null,
+    scams.length ? h("div", {class: "chips"}, ...scams.map(c => h("button", {class: "pill", type: "button", "data-chain": c[0], text: c[1]}))) : null,
+    list.length ? h("h3", {text: many(list.length, "technique")}) : null,
+    list.length ? rowList(list, true, 30) : null
+  ].flat();
+}
+
+function renderMatrix() {
+  buildMatrix();
+  const chain = chainById.get(state.chain) || null, steps = chain ? stepsOf(chain) : null;
+  const heatK = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--heatk")) || 0.5;
+  for (const cell of document.querySelectorAll("#grid .cell")) {
+    const main = cell.querySelector(".tq"), id = main.dataset.id, on = found.on.has(id), list = found.subs.get(id) || [];
+    const box = cell.querySelector(".subs");
+    if (box) {
+      [...box.children].forEach((sb, i) => { sb.classList.toggle("off", !list[i]); decorate(sb, sb.dataset.id, 0, heatK); });
+      const open = state.subs || expanded.has(id) || (found.bySub.has(id) && !!state.q);
+      box.hidden = !open;
+      cell.querySelector(".exp").setAttribute("aria-expanded", String(open));
+    }
+    main.classList.toggle("off", !on);
+    decorate(main, id, steps ? steps.indexOf(id) + 1 : 0, heatK);
+    cell.hidden = state.hideOff && !on;
+  }
+  for (const col of document.querySelectorAll("#grid .col")) {
+    const cells = [...col.children], key = c => c.querySelector(".tq").dataset.id;
+    if (state.sort === "id") { cells.forEach(c => { c.style.order = ""; }); continue; }
+    const raw = c => { const v = valueOf(key(c)); return v ? v.raw : -1; };
+    cells.sort(state.sort === "name" ? (a, b) => nameOf(key(a)).localeCompare(nameOf(key(b))) : (a, b) => raw(b) - raw(a))
+      .forEach((c, i) => { c.style.order = i; });
+  }
+  for (const ta of TACTICS) {
+    const all = T.filter(t => tacticOf(t[0]) === ta).length, n = found.tally.get(ta[0]);
+    $("n-" + ta[0]).textContent = filtered() ? n + " of " + many(all, "technique") : many(all, "technique");
+  }
+  const size = state.layout === "standard" ? "" : state.layout;
+  $("grid").className = size + (state.hideOff ? " hide" : "");
+  $("gridHead").className = size;
+  $("selbar").hidden = !(state.select || sel.size);
+  $("selCount").textContent = sel.size + " selected";
+  $("selChain").disabled = !chain;
+  $("select").checked = state.select;
+  renderLegend();
+}
+
+let EXPLAINED = "";      // the technique the "Explain simply" box is on, so that redrawing the panel does not wipe an open answer
+function fillDetail(id) {
+  const [pid, sn] = id.split(".");
+  const t = byId.get(pid), ta = tacticOf(pid);
+  $("dMeta").replaceChildren(h("b", {text: STAGE[ta[0]]}), ", T" + id);
+  $("dName").textContent = nameOf(id);
+  $("dVariant").hidden = !sn;
+  if (sn) $("dVariant").textContent = "A variant of " + t[1] + " (T" + pid + "). Everything here describes the parent technique.";
+  $("dDesc").textContent = t[2];
+  $("dSeen").textContent = (t[9] ? "Reported outside India, in: " + t[9] + "." : "From the India matrix.") + (isNew(pid) ? " Added in December 2026." : "");
+  $("dAi").hidden = !t[7];
+  const chain = chainById.get(state.chain), steps = chain ? stepsOf(chain) : [], n = steps.indexOf(pid) + 1;
+  $("dStep").hidden = n === 0;
+  if (n) $("dStep").replaceChildren(
+    h("p", {text: "Step " + n + " of " + steps.length + " in " + chain[1]}),
+    h("button", {class: "btn small", type: "button", "data-id": steps[n - 2] || pid, disabled: n === 1 ? "" : null, text: "Previous"}),
+    h("button", {class: "btn small", type: "button", "data-id": steps[n] || pid, disabled: n === steps.length ? "" : null, text: "Next"}));
+  if (EXPLAINED !== id) { EXPLAINED = id; $("dExplain").replaceChildren(explainSlot({kind: "technique", ref: id})); }
+  fillStudy(pid);
+  placeSolve(pid);
+  $("dCrimes").replaceChildren(...t[3].split(" ").map(c => h("span", {class: "word-tag", text: CRIMES[c]})));
+  $("dDetect").replaceChildren(...points(t[4]));
+  $("dMit").replaceChildren(...points(t[5]));
+  $("dLaw").replaceChildren(...points(t[6] || "No separate offence. It is charged with the fraud it supports."));
+  $("dLawH").textContent = t[9] ? "Indian law that would apply" : "Indian law";
+  $("dStage").textContent = ta[1] + " (" + ta[0] + "): " + ta[2].charAt(0).toLowerCase() + ta[2].slice(1) + ". Part of \u201c" + PART[ta[3]] + "\u201d, which analysts call " + TIERS[ta[3]].toLowerCase() + ".";
+  const flowPills = ids => ids.length
+    ? ids.map(x => h("button", {class: "pill", type: "button", "data-id": x, text: nameOf(x)}))
+    : [h("span", {class: "word-tag", text: "Nothing in the scams on this page"})];
+  const before = flowTop(pid, "before"), after = flowTop(pid, "after");
+  $("dFlowWrap").hidden = !before.length && !after.length;
+  $("dBefore").replaceChildren(...flowPills(before));
+  $("dAfter").replaceChildren(...flowPills(after));
+  const codes = t[3].split(" ");
+  $("dHarm").textContent = codes.map(c => WHO[c][0]).join(" ");
+  $("dAct").textContent = codes.map(c => WHO[c][1]).join(" ");
+  $("dResp").replaceChildren(...codes.map(c => h("li", null, h("b", {text: CRIMES[c] + ": "}), RESP[c])));
+  const subs = SUBS[pid] || [];
+  $("dSubsWrap").hidden = subs.length === 0;
+  $("dSubs").replaceChildren(...subs.map((name, i) =>
+    h("button", {class: "pill", type: "button", "data-id": subId(pid, i), "aria-pressed": String(subId(pid, i) === id), text: name})));
+  const inChains = CHAINS.filter(c => stepsOf(c).includes(pid));
+  $("dChainsWrap").hidden = inChains.length === 0;
+  $("dChains").replaceChildren(...inChains.map(c =>
+    h("button", {class: "pill", type: "button", "data-chain": c[0], "aria-pressed": String(c[0] === state.chain), text: c[1]})));
+  const groups = refGroups(t, caseRefs(t));
+  $("dRefs").replaceChildren(...groups.flatMap(g => [h("li", {class: "rg", text: g[0]}), ...g[1].map(r => h("li", null, h("a", {href: r[1], target: "_blank", rel: "noopener noreferrer", text: r[0]})))]));
+  $("dFacts").textContent = many(groups.reduce((n, g) => n + g[1].length, 0), "reference") + " for this technique.";
+  const L = userLayer(), a = L ? L.t[id] : null;
+  $("dAnn").textContent = a
+    ? "In " + L.name + ": " + [a.s != null ? "score " + a.s : "", a.c ? COLORS[a.c] : "", a.off ? "disabled" : "", a.n ? "note: " + a.n : ""].filter(Boolean).join(", ") + "."
+    : L ? "Not annotated in " + L.name + "." : "For analysts: select this technique to score, colour or note it in a layer of your own.";
+  $("dSelect").dataset.select = id;
+}
+function setTab(name) {
+  state.tab = name;
+  for (const k of TABS) {
+    const on = k === name;
+    $("tab-" + k).setAttribute("aria-selected", String(on));
+    $("tab-" + k).tabIndex = on ? 0 : -1;
+    $("pane-" + k).hidden = !on;
+  }
+  $("dBody").scrollTop = 0;
+}
+// One button leads to the solving page. It opens the plans for what is on screen: the open technique, the followed scam or case, or all plans.
+// It sits in the reading panel when a technique is open, beside the filters when a scam or case is followed (under the scam's name on a phone), and under the page title otherwise.
+function placeSolve(pid) {
+  const b = SOLVE, home = pid ? $("dSolve") : !state.chain && !state.study ? $("tools") : innerWidth <= 860 && state.view === "simple" && $("pSolve") || $("ctx");
+  b.href = pid ? "/solve#T" + pid : state.chain ? "/solve#p=" + state.chain : state.study ? "/solve#case=" + state.study : "/solve";
+  if (b.parentNode !== home) home.prepend(b);
+}
+const studyTags = key => {
+  const s = STUDIES[key];
+  return [h("span", {class: "tag", text: s[3]}), h("span", {class: "tag", text: s[4]}),
+    h("span", {class: "tag " + (s[5] === "C" || s[5] === "S" ? "ok" : "nw"), text: STUDY_STATUS[s[5]]}),
+    h("span", {class: "tag", title: "What broke the case open", text: STUDY_BREAK[s[12]]})];
+};
+// The real case behind a technique. The viewer can switch to the other cases linked to the same step.
+function fillStudy(pid) {
+  const keys = studyKeys(pid), key = keys.includes(state.shown) ? state.shown : keys.includes(state.study) ? state.study : keys[0];
+  $("dStudy").hidden = !key;
+  if (!key) return;
+  const [checked, , title, , , , what, how, steps, result, lesson] = STUDIES[key];
+  const [, relation, note] = STUDY_OF[pid], main = key === keys[0];
+  $("sTitle").textContent = title;
+  $("sTags").replaceChildren(...studyTags(key),
+    h("span", {class: "tag ww", title: relation === "D" ? "This step was reported in this case" : "The closest documented case. The note says how it differs", text: relation === "D" ? "Seen in this case" : "Closest case"}));
+  $("sNote").textContent = main ? "In this step: " + note : "Another case linked to this step.";
+  $("sWhat").textContent = what;
+  $("sHow").textContent = how;
+  $("sSteps").replaceChildren(...steps.map(s => h("li", {text: s})));
+  if ($("sExplain").dataset.key !== key) { $("sExplain").dataset.key = key; $("sExplain").replaceChildren(explainSlot({kind: "study", ref: key})); }
+  $("sResult").textContent = result;
+  $("sLesson").textContent = lesson;
+  const links = studyRefs(key).flatMap((r, i) => [i ? ", " : "", h("a", {href: r[1], target: "_blank", rel: "noopener noreferrer", text: r[0]})]);
+  $("sSources").replaceChildren("Sources: ", ...links);
+  $("sCare").hidden = !STUDY_CARE.includes(key);
+  $("sChecked").textContent = checked ? "Key facts read in published sources on " + STUDY_CHECKED + "." : "Written from published accounts and not re-read online for this version. Open a source before you quote it.";
+  $("sMore").replaceChildren(...keys.filter(k => k !== key).map(k => h("button", {class: "pill", type: "button", "data-study": k, text: "See also: " + STUDIES[k][2]})),
+    h("a", {class: "pill", href: "/studies#" + key, text: "Open the full case page"}));
+}
+const markOpen = () => {
+  for (const b of document.querySelectorAll("[data-id][aria-current]")) b.removeAttribute("aria-current");
+  if (state.open) for (const b of document.querySelectorAll('#grid [data-id="' + state.open + '"], #panel [data-id="' + state.open.split(".")[0] + '"]')) b.setAttribute("aria-current", "true");
+  document.body.classList.toggle("reading", !!state.open);
+};
+// The address follows the page: every pick is its own step in the browser history, so Back undoes it and any link can be shared.
+const here = () => state.chain ? "#p=" + state.chain : state.study ? "#case=" + state.study : state.stage ? "#stage=" + state.stage : location.pathname + location.search;
+let pushed = false;     // true while the open technique has its own step in the browser history
+let closing = false;    // true while that step is being taken back
+function setAddress(url, add) {
+  try { history[add ? "pushState" : "replaceState"](null, "", url); } catch (e) { /* some hosts do not allow it; the page works the same */ }
+}
+function openDetail(id, focus = true) {
+  if (!known(id)) return;
+  const was = state.open;
+  if (id !== was) state.shown = "";
+  state.open = id;
+  if (id.includes(".") && !expanded.has(id.split(".")[0])) { expanded.add(id.split(".")[0]); if (state.view === "matrix") renderMatrix(); }
+  if (!was && state.view === "simple" && !state.stage && !state.chain && !state.study && !state.q) { state.stage = tacticOf(id)[0]; apply(); }
+  fillDetail(id);
+  markOpen();
+  $("detail").hidden = false;
+  if (id !== was) $("dBody").scrollTop = 0;
+  if (focus) {
+    setAddress("#T" + id, !was);
+    if (!was) { pushed = true; $("dClose").focus(); }
+  }
+}
+function closeDetail(fromBack) {
+  if (!state.open) return;
+  const at = state.open;
+  state.open = "";
+  placeSolve("");
+  $("detail").hidden = true;
+  markOpen();
+  const spot = document.querySelector((state.view === "matrix" ? "#grid" : "#panel") + ' [data-id="' + (state.view === "matrix" ? at : at.split(".")[0]) + '"]');
+  if (spot) spot.focus({preventScroll: false});
+  if (fromBack !== true) {
+    if (pushed) { closing = true; setTimeout(() => { closing = false; }, 600); history.back(); } else setAddress(here());
+  }
+  pushed = false;
+}
+// After a new pick, start reading it from its top.
+function toTop() {
+  if (state.view !== "simple") return;
+  if (!document.activeElement || document.activeElement === document.body) $("panel").focus({preventScroll: true});
+  const y = $("panel").getBoundingClientRect().top;
+  if (y < $("barwrap").offsetHeight || y > innerHeight * .55) $("panel").scrollIntoView({block: "start"});
+}
+function setView(v) {
+  state.view = v;
+  if (v === "matrix" && state.stage) { state.stage = ""; if (!state.open) setAddress(here()); }
+  save();
+  apply();
+  if (v === "matrix") { $("barwrap").scrollIntoView({block: "start"}); toFirst(); }
+}
+const toFirst = () => {
+  const first = (state.chain || state.study || state.q) && document.querySelector("#grid .tq.hit, #grid .cell .tq:not(.sub):not(.off)");
+  if (first) first.scrollIntoView({block: "nearest", inline: "center"});
+};
+// One place at a time: a scam, a real case, a stage, or the list of all scams.
+function go(place, fromBack) {
+  Object.assign(state, {chain: "", study: "", stage: "", q: "", all: false}, place);
+  $("q").value = "";
+  if (state.open && innerWidth < 1100) closeDetail();
+  if (state.stage && state.view !== "simple") { state.view = "simple"; if (fromBack !== true) save(); }
+  apply();
+  // While the open technique's own step is being taken back, the address is set when that has finished.
+  if (!state.open && !closing && fromBack !== true && (location.hash || location.pathname) !== here()) setAddress(here(), true);
+  if (state.view === "matrix") toFirst(); else toTop();
+  if (innerWidth > 860) return;
+  // On a phone the line runs sideways: bring the chosen stage, or the first one in use, into view.
+  const stop = state.stage ? document.querySelector('#rail [data-stage="' + state.stage + '"]') : (state.chain || state.study) && document.querySelector("#rail .stage:not(.none)");
+  if (stop) { const b = stop.getBoundingClientRect(); $("rail").scrollLeft += b.left + b.width / 2 - innerWidth / 2; } else $("rail").scrollLeft = 0;
+}
+const setChain = key => go({chain: key}), setStudy = key => go({study: key}), setStage = key => go({stage: key});
+function clearAll() {
+  Object.assign(state, {q: "", crime: "", tier: "", scope: "", ai: false, chain: "", study: "", all: false});
+  $("q").value = "";
+  apply();
+  if (!state.open) setAddress(here());
+}
+
+// Writes to the active layer of the viewer's own, creating one if needed.
+function annotate(fn) {
+  if (!sel.size) { flash("Select one or more techniques first"); return; }
+  const L = ensureUser();
+  for (const id of sel) {
+    const a = L.t[id] || (L.t[id] = {});
+    fn(a);
+    if (a.s == null && !a.c && !a.n && !a.off) delete L.t[id];
+  }
+  save();
+  apply();
+}
+function layerJson() {
+  const L = userLayer();
+  const techniques = L
+    ? Object.entries(L.t).map(([id, a]) => ({techniqueID: "T" + id, score: a.s ?? null, color: COLORS[a.c || 0], comment: a.n || "", enabled: !a.off}))
+    : T.filter(t => valueOf(t[0])).map(t => ({techniqueID: "T" + t[0], score: valueOf(t[0]).raw, color: "", comment: "", enabled: true}));
+  return JSON.stringify({
+    name: L ? L.name : LAYERVIEWS.find(v => v[0] === state.layer)[1],
+    domain: "india-financial-crime",
+    description: "Layer for the India financial crime attack matrix",
+    filters: {crime: state.crime, tier: state.tier, attack: state.chain, case_study: state.study},
+    techniques
+  }, null, 1);
+}
+function loadJson(text) {
+  const o = JSON.parse(text);
+  const t = {};
+  for (const x of Array.isArray(o.techniques) ? o.techniques : []) {
+    const id = String(x.techniqueID || "").replace(/^T/, "");
+    if (!known(id)) continue;
+    t[id] = {s: typeof x.score === "number" ? x.score : undefined, c: COLORS.indexOf(x.color), n: x.comment ? String(x.comment) : "", off: x.enabled === false};
+  }
+  const L = cleanLayers([{name: String(o.name || "Imported layer"), t}])[0];
+  layers.push(L);
+  state.layer = "u" + (layers.length - 1);
+  return Object.keys(L.t).length;
+}
+function openModal(title, text, canLoad) {
+  $("mTitle").textContent = title;
+  $("mText").value = text;
+  $("mLoad").hidden = !canLoad;
+  $("mMsg").textContent = "";
+  $("modal").hidden = false;
+  $("mText").focus();
+}
+
+function wire() {
+  const on = (id, ev, fn) => $(id).addEventListener(ev, fn);
+  on("q", "input", e => { state.q = e.target.value.trim(); state.all = false; apply(); });
+  on("q", "keydown", e => { if (e.key === "Enter") { toTop(); if (state.view === "matrix") toFirst(); } });
+  on("moreBtn", "click", () => {
+    const open = $("more").hidden;
+    $("more").hidden = !open;
+    $("moreBtn").setAttribute("aria-expanded", String(open));
+    apply();
+  });
+  on("crime", "change", e => { state.crime = e.target.value; apply(); });
+  on("tier", "change", e => { state.tier = e.target.value; apply(); });
+  on("scope", "change", e => { state.scope = e.target.value; apply(); });
+  on("chain", "change", e => setChain(e.target.value));
+  on("study", "change", e => setStudy(e.target.value));
+  on("ai", "change", e => { state.ai = e.target.checked; apply(); });
+  on("reset", "click", clearAll);
+  on("layer", "change", e => { state.layer = e.target.value; renderLayers(); save(); apply(); });
+  on("layerNew", "click", () => {
+    layers.push({name: "Layer " + (layers.length + 1), t: {}});
+    state.layer = "u" + (layers.length - 1);
+    renderLayers(); save(); apply();
+    flash("New layer made. Select techniques to annotate it.");
+  });
+  on("layerName", "change", e => {
+    const L = userLayer();
+    if (L && e.target.value.trim()) L.name = e.target.value.trim().slice(0, 60);
+    renderLayers(); save(); apply();
+  });
+  on("layerDel", "click", e => {
+    if (e.target.dataset.arm !== "1") { e.target.dataset.arm = "1"; e.target.textContent = "Confirm delete"; return; }
+    layers.splice(Number(state.layer.slice(1)), 1);
+    state.layer = "plain";
+    renderLayers(); save(); apply();
+  });
+  on("layout", "change", e => { state.layout = e.target.value; save(); apply(); });
+  on("sort", "change", e => { state.sort = e.target.value; save(); apply(); });
+  on("subs", "change", e => { state.subs = e.target.checked; if (!state.subs) expanded.clear(); save(); apply(); });
+  on("hideOff", "change", e => { state.hideOff = e.target.checked; save(); apply(); });
+  on("select", "change", e => { state.select = e.target.checked; apply(); });
+  on("copyJson", "click", () => {
+    const text = layerJson();
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject())
+      .then(() => flash("Layer JSON copied"), () => openModal("Copy this layer JSON", text, false));
+  });
+  on("pasteJson", "click", () => openModal("Load a layer from JSON", "", true));
+  on("mClose", "click", () => { $("modal").hidden = true; });
+  on("mLoad", "click", () => {
+    try {
+      const n = loadJson($("mText").value);
+      renderLayers(); save(); apply();
+      $("modal").hidden = true;
+      flash("Loaded a layer with " + n + " annotated techniques");
+    } catch (e) {
+      $("mMsg").textContent = "That text is not valid layer JSON. Paste the full text from Copy layer JSON.";
+    }
+  });
+  on("selChain", "click", () => { const c = chainById.get(state.chain); if (c) stepsOf(c).forEach(id => sel.add(id)); apply(); });
+  on("selVisible", "click", () => { found.on.forEach(id => sel.add(id)); apply(); });
+  on("selApply", "click", () => {
+    const s = $("selScore").value, note = $("selNote").value.trim();
+    if (s === "" && picked === null && !note) { flash("Enter a score, pick a colour or type a note first"); return; }
+    annotate(a => {
+      if (s !== "") a.s = Math.max(0, Math.min(100, Math.round(Number(s))));
+      if (picked !== null) { if (picked) a.c = picked; else delete a.c; }
+      if (note) a.n = note.slice(0, 200);
+    });
+  });
+  on("selToggle", "click", () => annotate(a => { if (a.off) delete a.off; else a.off = true; }));
+  on("selWipe", "click", () => {
+    const L = userLayer();
+    if (L) { sel.forEach(id => { delete L.t[id]; }); save(); }
+    apply();
+  });
+  on("selClear", "click", () => { sel.clear(); apply(); });
+  on("dClose", "click", () => closeDetail());
+  document.addEventListener("keydown", e => {
+    if (e.key !== "Escape") return;
+    if (!$("modal").hidden) $("modal").hidden = true;
+    else if (!$("detail").hidden) closeDetail();
+    else if (!$("more").hidden) $("moreBtn").click();
+  });
+  for (const k of TABS) on("tab-" + k, "click", () => setTab(k));
+  document.querySelector(".tabs2").addEventListener("keydown", e => {
+    const step = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+    if (!step) return;
+    setTab(TABS[(TABS.indexOf(state.tab) + step + TABS.length) % TABS.length]);
+    $("tab-" + state.tab).focus();
+  });
+  addEventListener("resize", () => document.documentElement.style.setProperty("--barh", $("barwrap").offsetHeight + "px"));
+  document.addEventListener("click", e => {
+    const near = k => e.target.closest("[data-" + k + "]");
+    const view = near("view"), stage = near("stage"), drop = near("drop");
+    if (view) { setView(view.dataset.view); return; }
+    if (stage) { setStage(stage.dataset.stage); return; }
+    if (e.target.closest("#home") || near("home")) { setStage(""); return; }
+    if (near("clear")) { clearAll(); return; }
+    if (near("all")) { state.all = true; apply(); return; }
+    if (drop) {
+      const k = drop.dataset.drop;
+      state[k] = k === "ai" ? false : "";
+      apply();
+      if (!state.open) setAddress(here());
+      return;
+    }
+    const ex = e.target.closest("[data-exp]");
+    if (ex) { const id = ex.dataset.exp; if (expanded.has(id)) expanded.delete(id); else expanded.add(id); renderMatrix(); return; }
+    const pick = e.target.closest("[data-select]");
+    if (pick) { state.select = true; sel.add(pick.dataset.select); $("kit").open = true; if (state.view !== "matrix") setView("matrix"); else apply(); flash("Added to the selection"); return; }
+    const sw = e.target.closest("[data-color]");
+    if (sw) {
+      const c = Number(sw.dataset.color);
+      picked = picked === c ? null : c;
+      document.querySelectorAll("[data-color]").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.color) === picked)));
+      return;
+    }
+    const cell = e.target.closest("[data-id]");
+    if (cell) {
+      const id = cell.dataset.id;
+      if (cell.closest("#grid") && (state.select || e.shiftKey || e.ctrlKey || e.metaKey)) {
+        if (sel.has(id)) sel.delete(id); else sel.add(id);
+        apply();
+      } else openDetail(id);
+      return;
+    }
+    const other = e.target.closest("[data-study]");
+    if (other) { state.shown = other.dataset.study; fillStudy(state.open.split(".")[0]); setTab("case"); return; }
+    const pill = e.target.closest("[data-chain]");
+    if (pill) setChain(pill.dataset.chain);
+  });
+}
+
+// Layers and view settings come back from this browser's storage; a republish hands back the live state.
+function start(saved) {
+  let kept = null;
+  try { kept = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) { kept = null; }
+  const s = saved && typeof saved === "object" ? saved.state || saved : {};
+  layers = cleanLayers(saved && saved.layers ? saved.layers : kept && kept.layers);
+  const prefs = Object.assign({}, kept || {}, s);
+  if (typeof s.q === "string") state.q = s.q;
+  if (s.crime in CRIMES) state.crime = s.crime;
+  if (s.tier in TIERS) state.tier = s.tier;
+  if (["in", "ww", "new"].includes(s.scope)) state.scope = s.scope;
+  state.ai = s.ai === true;
+  if (chainById.has(s.chain)) state.chain = s.chain;
+  if (Object.hasOwn(STUDIES, s.study || "")) state.study = s.study;
+  if (known(s.open || "")) state.open = s.open;
+  if (LAYOUTS.includes(prefs.layout)) state.layout = prefs.layout;
+  if (SORTS.includes(prefs.sort)) state.sort = prefs.sort;
+  state.view = prefs.view === "matrix" || (!prefs.view && layers.length) ? "matrix" : "simple";   // people who already keep layers stay on the full matrix
+  if (Object.hasOwn(STAGE, s.stage || "")) state.stage = s.stage;
+  if (TABS.includes(s.tab)) state.tab = s.tab;
+  state.subs = prefs.subs === true;
+  state.hideOff = prefs.hideOff === true;
+  if (typeof prefs.layer === "string" && (LAYERVIEWS.some(v => v[0] === prefs.layer) || /^u\d+$/.test(prefs.layer))) state.layer = prefs.layer;
+  for (const id of Array.isArray(saved && saved.sel) ? saved.sel : []) if (known(id)) sel.add(id);
+  buildControls();
+  buildRail();
+  wire();
+  renderLayers();
+  setTab(state.tab);
+  $("kit").open = layers.length > 0 || state.layer !== "plain";
+  $("q").value = state.q;
+  $("layout").value = state.layout; $("sort").value = state.sort; $("subs").checked = state.subs; $("hideOff").checked = state.hideOff;
+  apply();
+  if (state.open) openDetail(state.open, false);
+}
+
+const studyLine = id => {
+  const [key] = studyKeys(id), s = STUDIES[key], [, relation, note] = STUDY_OF[id];
+  return s[2] + " (" + s[3] + ", " + STUDY_STATUS[s[5]] + "; " + (relation === "D" ? "seen in this case" : "closest case") + "). " + note + " Investigation: " + s[8].join(" ") + " Result: " + s[9];
+};
+// A Markdown export gets every technique with its explanation, variants and references, whatever the filters show.
+addEventListener("claude:export", e => e.detail.setRows("#grid", T.map(t => {
+  const ta = tacticOf(t[0]);
+  return {
+    "ID": "T" + t[0], "Technique": t[1], "Tactic": ta[0] + " " + ta[1], "Tier": TIERS[ta[3]],
+    "Description": t[2], "Reported in": t[9] || "India", "Variants": (SUBS[t[0]] || []).join("; "),
+    "Crime types": t[3].split(" ").map(c => CRIMES[c]).join("; "),
+    "Detection signals": t[4], "Mitigation": t[5], "Indian law": t[6], "AI-enabled": t[7] ? "Yes" : "No", "MITRE": MITRE[t[0]] || "",
+    "Case study": studyLine(t[0]), "How to solve": solvesFor(t[0]).map(p => "S" + p[0] + " " + p[3] + ": " + p[5]).join(" | "),
+    "References": refsFor(t).map(r => r[0] + " (" + r[1] + ")").join("; ")
+  };
+})));
+
+window.claude?.hot?.snapshot(() => ({state: {...state}, layers, sel: [...sel]}));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+
+// Direct links: /#T0401 opens that technique, /#case=cosmos follows that case, /#p=loan-app follows that scam and /#stage=TA03 opens that stage.
+// The other pages link here.
+function openFromHash() {
+  if (closing) { closing = false; setAddress(here()); return; }
+  const hash = location.hash, m = /^#T?(\d{4}(?:\.\d{3})?)$/i.exec(hash);
+  if (m && known(m[1])) { openDetail(m[1], false); return; }
+  if (state.open) closeDetail(true);
+  const [, kind, key] = /^#(case|p|stage)=([\w-]+)$/.exec(hash) || [];
+  const place = {chain: kind === "p" && chainById.has(key) ? key : "", study: kind === "case" && Object.hasOwn(STUDIES, key) ? key : "", stage: kind === "stage" && Object.hasOwn(STAGE, key) ? key : ""};
+  if (["chain", "study", "stage"].some(k => place[k] !== state[k])) go(place, true);
+}
+addEventListener("popstate", openFromHash);
+if (location.hash) openFromHash();
+</script>
+</body>
+</html>

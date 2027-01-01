@@ -1,0 +1,2 @@
+# Windows batch files must keep their CRLF line endings, whatever the settings of the computer that clones this.
+*.bat -text
